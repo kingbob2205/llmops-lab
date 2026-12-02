@@ -1,0 +1,19 @@
+# Test-tool pod: runs loadgen.py from inside the cluster. A tool only, not part of the system under test.
+# The ConfigMap comes from the script: kubectl -n llm-routing create configmap loadgen --from-file=../loadgen/loadgen.py
+# No limits on purpose: it's a measuring tool, and a throttled load generator would skew the results.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadgen
+  namespace: llm-routing
+spec:
+  containers:
+  - name: loadgen
+    image: python:3.12-alpine
+    command: ["sleep", "infinity"]
+    volumeMounts: [{name: script, mountPath: /scripts}]
+    resources:
+      requests: {cpu: 50m, memory: 32Mi}
+  volumes:
+  - name: script
+    configMap: {name: loadgen}

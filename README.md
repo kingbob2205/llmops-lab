@@ -7,7 +7,8 @@ Every number in this repo comes from a real run, and the raw output sits next to
 | Stage | What | Status |
 |---|---|---|
 | Week 1 | vLLM simulator on Docker and kind, benchmarked with GuideLLM ($0) | ✅ Done |
-| Week 2 | KV-cache-aware routing (Gateway API Inference Extension), Prometheus + Grafana, KAI Scheduler ($0) | Next |
+| Week 2 | Load-aware routing with llm-d's endpoint picker (Gateway API Inference Extension), Prometheus + Grafana ($0) | ✅ Done |
+| Next | KAI Scheduler: GPU queues and fair share between teams ($0) | Next |
 | Weeks 3–4 | Terraform: zonal GKE + NVIDIA L4 on spot. Same benchmark against real vLLM | Planned |
 | Month 2 | llm-d or KServe, autoscaling on vLLM metrics, DCGM, LiteLLM + Langfuse + OpenTelemetry, vLLM vs SGLang | Planned |
 | Month 3 | GPU FinOps: cost per million tokens, L4 spot vs on-demand vs serverless GPU vs a commercial API | Planned |
@@ -112,6 +113,95 @@ Versions: colima 0.10.3, Docker 29.10.1, kind 0.33.0 (node v1.37.0), kubectl 1.3
 
 ---
 
+## Week 2: load-aware routing, and monitoring that lies
+
+Three simulator replicas behind two different front doors. Two are "strong" (`max-num-seqs=5`) and one is deliberately "weak" (`max-num-seqs=2`), so the pool has 12 concurrent slots. The same load, 12 concurrent streaming requests for 60 seconds, goes through each door:
+
+- **A plain Kubernetes Service.** kube-proxy picks a random pod for every connection, blind to load.
+- **llm-d's endpoint picker (EPP)**, in standalone mode. Envoy runs as a sidecar and asks the EPP over `ext_proc` which pod should take each request. The EPP scrapes every pod's `/metrics` every 50 ms and scores pods by queue depth, KV-cache utilization and prefix-cache affinity. The pool is a [Gateway API Inference Extension](https://github.com/kubernetes-sigs/gateway-api-inference-extension) `InferencePool`, and the router is [llm-d-router](https://github.com/llm-d/llm-d-router) v1.0.0.
+
+### Result 1: the router decides the tail
+
+![p90 time to first token, share of requests sent to the weak pod, and output throughput: Kubernetes Service versus llm-d endpoint picker](week-02-routing/charts/routing-comparison.png)
+
+| Route | Requests OK | TTFT p50 | TTFT p90 | TTFT p99 | Over 1 s | Output tok/s | Requests per pod (strong / strong / weak) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Service | 247 | 204 ms | 4,593 ms | 7,635 ms | 36% | 215 | 74 / 82 / 91 |
+| EPP | 319 | 225 ms | 1,033 ms | 3,611 ms | 10.3% | 276 | 136 / 128 / 55 |
+| EPP, rerun¹ | 401 | 211 ms | 1,349 ms | 2,982 ms | 12% | 335 | 168 / 165 / 68 |
+
+0 failed requests in every run. TTFT is measured by the client, from sending the request to the first streamed chunk. Requests per pod come from each pod's `vllm:request_success_total` counter, read before and after the run. Raw output: [`results/`](week-02-routing/results/).
+
+¹ Run later, with Prometheus and Grafana installed, after I stopped my 1-second metric pollers (see surprise 3 below).
+
+**What it shows:** the median barely moves (204 vs 225 ms; the extra hop through Envoy and the EPP costs about 20 ms). The tail is where routing matters. The Service gives each pod about a third of the requests, whatever its capacity. The weak pod has 17% of the slots but got 37% of the requests, so a queue built up there. The EPP sent it 17%, matching its capacity, and the same three replicas produced 28% more tokens.
+
+**What the router costs:** under this load the EPP used 8–16% of a core and 25–27 MB, and Envoy 6–11% of a core and 17–18 MB ([`crictl stats`](week-02-routing/logs/epp-crictl-stats.log), 6 samples). That's about a quarter of a core and 44 MB for 28% more tokens from the same pool.
+
+**Still open:** even with the EPP, 10% of requests waited more than a second. My hypothesis, not tested yet: the EPP doesn't know each pod's capacity, so it only sees a weak pod after a queue has formed there (`num_requests_waiting > 0`). It's also possible that `prefix-cache-scorer`, which has the highest default weight (3), pulls requests toward one pod, because all my prompts start with the same template.
+
+### Result 2: three surprises from Prometheus and Grafana
+
+[kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) 94.4.0, slimmed down for a 6 GB VM (no Alertmanager, node-exporter or default rules), a PodMonitor on the simulator pods, and a dashboard generated as code: [`make_dashboard.py`](week-02-routing/k8s/make_dashboard.py) writes a ConfigMap that the Grafana sidecar loads.
+
+![Grafana dashboard: waiting and running requests per pod, finish rate, p90 queue time and p90 server-side TTFT](week-02-routing/charts/grafana-dashboard.jpg)
+
+1. **A 30-second scrape misses short spikes.** Prometheus saw a peak of 6 waiting requests on the weak pod, while my 1-second sampler saw 8. On one strong pod Prometheus saw 0, and there were up to 2. A gauge only records the moment it's scraped. Counters and histograms accumulate every event in between, so they miss nothing. ([`waiting-1s-samples.log`](week-02-routing/logs/waiting-1s-samples.log))
+2. **Server-side TTFT doesn't include queue time.** `vllm:time_to_first_token_seconds` stayed at about 235 ms on every pod while clients waited seconds. Queue time is a separate histogram, `vllm:request_queue_time_seconds`: over 10 minutes, the weak pod's p90 was 7,306 ms. A user feels queue time plus server TTFT, so the dashboard shows both.
+3. **My own monitoring slowed the system down.** A second EPP run came out much worse: p50 781 ms, p90 4,889 ms, and only 113 requests. The kind node's load average hit 15 on 4 cores. At the time, two loops were reading all 3 pods' metrics every second through the API server ([`watch-queues.sh`](week-02-routing/watch-queues.sh) and my sampler). I stopped them and reran: load average 2–5, p90 1,349 ms, 401 requests ([`loadavg-epp-rerun.log`](week-02-routing/logs/loadavg-epp-rerun.log)). Reading metrics through the API server is expensive; Prometheus scrapes the pods directly, every 30 seconds. Not tested yet: why the EPP path suffered and the Service path didn't. My guess is that it has more CPU-bound parts (Envoy, a gRPC call to the EPP for every request, and scraping every 50 ms).
+
+Resource use right after the load (one `crictl stats` sample): Grafana about 10% of a core and 324 MB, Prometheus about 4% and 218 MB, kube-apiserver about 26% and 613 MB.
+
+> **Caveat:** as in week 1, the simulator doesn't run a model. These numbers show scheduling and queueing behavior, not GPU performance.
+
+### Run week 2 yourself
+
+On the kind cluster from week 1, the CRDs and the pool:
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/download/v1.6.2/manifests.yaml
+kubectl apply -f week-02-routing/k8s/sim-pool.yaml
+```
+
+The router (standalone chart, so no Gateway controller is needed):
+
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/llm-d/llm-d-router.git
+helm dependency build llm-d-router/config/charts/llm-d-router-standalone
+helm upgrade -i router llm-d-router/config/charts/llm-d-router-standalone \
+  -n llm-routing -f week-02-routing/k8s/router-values.yaml --wait
+```
+
+The load generator runs inside the cluster, because a port-forward to a Service sticks to one pod:
+
+```bash
+kubectl -n llm-routing create configmap loadgen --from-file=week-02-routing/loadgen/loadgen.py
+kubectl apply -f week-02-routing/k8s/loadgen.yaml
+kubectl -n llm-routing get pods -l app=vllm-pool -o wide
+```
+
+```bash
+kubectl -n llm-routing exec loadgen -- python /scripts/loadgen.py --url http://vllm-pool:8000 \
+  --concurrency 12 --duration 60 --pods <pod-ip-1>,<pod-ip-2>,<pod-ip-3> --label service
+kubectl -n llm-routing exec loadgen -- python /scripts/loadgen.py --url http://router-epp:8081 \
+  --concurrency 12 --duration 60 --pods <pod-ip-1>,<pod-ip-2>,<pod-ip-3> --label epp
+```
+
+Monitoring:
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm upgrade -i mon prometheus-community/kube-prometheus-stack --version 94.4.0 \
+  -n monitoring --create-namespace -f week-02-routing/k8s/monitoring-values.yaml --wait
+kubectl apply -f week-02-routing/k8s/podmonitor.yaml
+python3 week-02-routing/k8s/make_dashboard.py && kubectl apply -f week-02-routing/k8s/dashboard-llm-routing.yaml
+kubectl -n monitoring port-forward svc/mon-grafana 3000:80
+```
+
+Versions: Gateway API Inference Extension CRDs v1.6.2, llm-d-router v1.0.0 (commit b9393d1a), kube-prometheus-stack 94.4.0, llm-d-inference-sim v0.11.2.
+
+---
+
 ## How I built this with Claude Code
 
 [Claude Code](https://claude.com/claude-code) did the typing: installs, YAML, scripts, running commands and collecting output. I kept the parts that don't delegate well: predicting, deciding and diagnosing.
@@ -128,7 +218,7 @@ Every step runs through the same loop:
 
 Decisions stay with me: resource limits, SLO targets, autoscaling thresholds, the cost-per-token formula, and model or quantization choices.
 
-### Week 1 prediction log
+### Prediction log
 
 I'm keeping my wrong predictions in, because they're where the learning happened.
 
@@ -139,6 +229,8 @@ I'm keeping my wrong predictions in, because they're where the learning happened
 | More concurrent requests | Latency goes up, throughput goes down | Latency up ✓. Throughput went **up 5×** ✗, until `max-num-seqs`, then flat. |
 | Where kind runs | On the colima VM | ✓, and the whole cluster is a single Docker container (`llmops-control-plane`). |
 | Pod memory for 512 concurrent requests | ~330Mi | 38.6 MiB peak on the first run, 34.1 MiB with the 40Mi limit. |
+| Week 2: Service vs EPP, with one weak pod | TTFT goes up a lot through the Service, since it can't see the weak pod. Lower through the EPP | ✓ on direction, but the difference was in the tail, not the median: p90 4.6 s → 1.0 s, p50 204 → 225 ms. |
+| Week 2: Grafana vs a live 1-second view in the terminal | The graphs will look different | ✓. Prometheus scrapes every 30 s and missed short spikes: 6 waiting on the weak pod, where the 1-second view saw 8. |
 
 **Break-and-fix drill:** the Docker context was silently switched to `default` while colima was running. It took me 13 minutes and one hint. I started with `ping` and `traceroute`; the error message itself named the socket path the client was trying to reach. Lesson: read the error before reaching for network tools.
 

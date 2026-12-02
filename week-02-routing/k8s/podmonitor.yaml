@@ -1,0 +1,13 @@
+# Tells Prometheus (via the Operator) to scrape /metrics on every pod labelled app=vllm-pool.
+# No interval set: the operator default (30s) applies. That's part of the experiment.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: vllm-pool
+  namespace: llm-routing
+spec:
+  selector:
+    matchLabels: {app: vllm-pool}
+  podMetricsEndpoints:
+  - port: http
+    path: /metrics

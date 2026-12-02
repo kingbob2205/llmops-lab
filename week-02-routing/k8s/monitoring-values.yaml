@@ -1,0 +1,43 @@
+# kube-prometheus-stack 94.4.0, slimmed down for kind on a 6GB colima VM.
+# Kept: Prometheus Operator, Prometheus, Grafana, kube-state-metrics.
+# Dropped: Alertmanager, node-exporter, default alert rules, and control-plane scrapes
+# (kind doesn't expose controller-manager/scheduler/etcd/proxy metrics, so they'd just be red targets).
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+defaultRules:
+  create: false
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeEtcd: {enabled: false}
+kubeProxy: {enabled: false}
+
+prometheus:
+  prometheusSpec:
+    retention: 1d
+    # Pick up PodMonitors/ServiceMonitors from any namespace, not only ones labelled for this release.
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    # scrapeInterval left empty on purpose: the operator default is 30s.
+    # Open decision: Prometheus resources. Small request so it schedules, no limit, until we measure it.
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+
+prometheusOperator:
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+
+grafana:
+  # Local lab only, reached through port-forward: anonymous read-only access, so nobody types a password.
+  grafana.ini:
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+  sidecar:
+    dashboards:
+      enabled: true
+      searchNamespace: ALL   # dashboards come from ConfigMaps labelled grafana_dashboard=1
+  # Open decision: Grafana resources. Same rule: measure first.
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}

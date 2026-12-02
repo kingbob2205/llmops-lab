@@ -1,0 +1,21 @@
+{
+  "label": "service-roundrobin",
+  "url": "http://vllm-pool:8000",
+  "concurrency": 12,
+  "duration_s": 66.7,
+  "requests_ok": 247,
+  "requests_failed": 0,
+  "ttft_ms_p50": 204,
+  "ttft_ms_p90": 4593,
+  "ttft_ms_p99": 7635,
+  "ttft_ms_max": 8083,
+  "ttft_ms_mean": 1633,
+  "share_ttft_over_1s": 0.36,
+  "tokens_per_s": 215.2,
+  "avg_chunks_per_req": 58.2,
+  "requests_per_pod": {
+    "10.244.0.8": 74,
+    "10.244.0.7": 82,
+    "10.244.0.6": 91
+  }
+}

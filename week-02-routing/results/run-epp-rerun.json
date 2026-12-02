@@ -1,0 +1,21 @@
+{
+  "label": "epp-rerun-no-pollers",
+  "url": "http://router-epp:8081",
+  "concurrency": 12,
+  "duration_s": 62.9,
+  "requests_ok": 401,
+  "requests_failed": 0,
+  "ttft_ms_p50": 211,
+  "ttft_ms_p90": 1349,
+  "ttft_ms_p99": 2982,
+  "ttft_ms_max": 5381,
+  "ttft_ms_mean": 516,
+  "share_ttft_over_1s": 0.12,
+  "tokens_per_s": 335.4,
+  "avg_chunks_per_req": 52.6,
+  "requests_per_pod": {
+    "10.244.0.8": 168,
+    "10.244.0.7": 165,
+    "10.244.0.6": 68
+  }
+}

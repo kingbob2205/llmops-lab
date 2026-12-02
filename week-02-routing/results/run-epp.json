@@ -1,0 +1,21 @@
+{
+  "label": "epp",
+  "url": "http://router-epp:8081",
+  "concurrency": 12,
+  "duration_s": 64.9,
+  "requests_ok": 319,
+  "requests_failed": 0,
+  "ttft_ms_p50": 225,
+  "ttft_ms_p90": 1033,
+  "ttft_ms_p99": 3611,
+  "ttft_ms_max": 4726,
+  "ttft_ms_mean": 480,
+  "share_ttft_over_1s": 0.103,
+  "tokens_per_s": 275.6,
+  "avg_chunks_per_req": 56.1,
+  "requests_per_pod": {
+    "10.244.0.8": 136,
+    "10.244.0.7": 128,
+    "10.244.0.6": 55
+  }
+}

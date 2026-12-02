@@ -1,0 +1,23 @@
+# Values for the llm-d-router-standalone chart, llm-d/llm-d-router tag v1.0.0 (commit b9393d1a).
+# Standalone mode: Envoy runs as a sidecar in the EPP pod. No Gateway controller (Istio etc.) needed.
+# Flow: client → Envoy → (ext_proc) asks the EPP which pod → Envoy sends straight to the chosen pod.
+router:
+  modelServers:
+    matchLabels:
+      app: vllm-pool          # the same 3 pods the plain Service sees
+
+  epp:
+    image:
+      tag: v1.0.0             # pinned instead of main
+      pullPolicy: IfNotPresent
+    # Resource limits for the EPP are still my open decision. The chart default requests 8 CPU and 8Gi, which doesn't fit in kind.
+    # Until then: a small request so it schedules, and no limit, to measure what it really uses under load.
+    resources:
+      requests: {cpu: 50m, memory: 64Mi}
+      limits: null
+
+  proxy:
+    # Envoy limits: same open decision. The chart default requests 4 CPU and 8Gi. Measure first, then decide.
+    resources:
+      requests: {cpu: 50m, memory: 64Mi}
+      limits: null
