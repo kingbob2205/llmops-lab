@@ -1,0 +1,40 @@
+# Two teams, each with a guaranteed quota of 1 GPU out of the node's 2.
+# quota = what the queue is guaranteed. limit=-1 = it may take more when there's free capacity (over-quota).
+# Units, per the docs: cpu in millicores, memory in MB, gpu in cards.
+# cpu and memory: 1 core and 1000MB per team, so only the GPU matters.
+# (The first run had quota 0 and KAI refused to schedule: a non-preemptible workload must fit in its quota. See README.)
+# Note: these are demo values for the experiment, not a real quota decision.
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: lab
+spec:
+  displayName: "Lab (parent)"
+  resources:
+    cpu: {quota: 2000, limit: -1}
+    memory: {quota: 2000, limit: -1}
+    gpu: {quota: 2, limit: -1}
+---
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: team-a
+spec:
+  displayName: "Team A"
+  parentQueue: lab
+  resources:
+    cpu: {quota: 1000, limit: -1}
+    memory: {quota: 1000, limit: -1}
+    gpu: {quota: 1, overQuotaWeight: 1, limit: -1}
+---
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: team-b
+spec:
+  displayName: "Team B"
+  parentQueue: lab
+  resources:
+    cpu: {quota: 1000, limit: -1}
+    memory: {quota: 1000, limit: -1}
+    gpu: {quota: 1, overQuotaWeight: 1, limit: -1}

@@ -1,0 +1,67 @@
+# Week 3, step 2: real vLLM on the GPU.
+# Model: the same model as the week 1 simulator, so results are comparable (my decision, 2026-12-04).
+# --dtype half: T4 (one of the fallback pools) doesn't support bfloat16. On L4 it makes no practical difference.
+# GKE adds a toleration for the GPU node taint by itself and mounts the driver (/usr/local/nvidia).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  labels:
+    app: vllm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # At most one GPU: a new pod can't start while the old one holds it
+  selector:
+    matchLabels:
+      app: vllm
+  template:
+    metadata:
+      labels:
+        app: vllm
+    spec:
+      # Without this, the Service named vllm makes Kubernetes inject VLLM_PORT=tcp://<ip>:8000,
+      # and vLLM crashes because it reads VLLM_PORT as its own setting (hit this on 2026-12-04, 19:21).
+      enableServiceLinks: false
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.34.0 # ENTRYPOINT = vllm serve, so the model is the first argument
+          args: ["Qwen/Qwen2.5-0.5B-Instruct", "--port", "8000", "--dtype", "half"]
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+            # TODO(human): CPU and memory requests/limits, after measuring the first run.
+          startupProbe: # Image pull (~11GB) doesn't count here, only vLLM's own startup
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm
+spec:
+  selector:
+    app: vllm
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

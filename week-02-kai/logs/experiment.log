@@ -1,0 +1,121 @@
+### Queues: team-a and team-b, 1 guaranteed GPU each. The node has 2 GPUs.
+queue.scheduling.run.ai/lab configured
+queue.scheduling.run.ai/team-a configured
+queue.scheduling.run.ai/team-b configured
+
+### STAGE 1 (18:34:49): Team A starts a batch job: 2 pods, 1 GPU each (preemptible)
+namespace/kai-lab created
+deployment.apps/team-a-batch created
+POD                            TEAM     STATUS
+team-a-batch-57d4b49dd-rgtmb   team-a   Running
+team-a-batch-57d4b49dd-xt6rm   team-a   Running
+
+### STAGE 2 (18:35:04): Team B starts live inference: 1 pod, 1 GPU. Watching for 90 seconds...
+deployment.apps/team-b-inference created
+--- 18:35:10
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Pending
+--- 18:35:16
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:21
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:27
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:33
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:39
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:44
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:50
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:35:57
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:02
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:08
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:13
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:19
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:24
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:29
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:35
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:40
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+--- 18:36:45
+POD                               TEAM     STATUS
+team-a-batch-57d4b49dd-cvb77      team-a   Pending
+team-a-batch-57d4b49dd-xt6rm      team-a   Running
+team-b-inference-c9c997c9-grn5x   team-b   Running
+
+### What the scheduler did (events in kai-lab):
+2026-12-02T16:35:05Z   Pipelined           team-b-inference-c9c997c9-grn5x                        Pod kai-lab/team-b-inference-c9c997c9-grn5x was pipelined to node llmops-control-plane
+2026-12-02T16:35:05Z   Evict               pg-team-a-batch-c86a4275-e243-4486-a536-23c0a23d13da   Pod kai-lab/team-a-batch-57d4b49dd-rgtmb was preempted by workload kai-lab/pg-team-b-inference-8f53f585-7bcb-4a9f-a4ce-b091b878433b.
+Team A uses <GPU: 2, CPU: 0.06 (cores), memory: 0.025 (GB)> with a quota of <GPU: 1, CPU: 1 (cores), memory: 1 (GB)>, fair-share of <GPU: 1, CPU: 0.06 (cores), memory: 0.025 (GB)> and queue priority of <100>.
+Team B uses <GPU: 0, CPU: 0 (cores), memory: 0 (GB)> with a quota of <GPU: 1, CPU: 1 (cores), memory: 1 (GB)>, fair-share of <GPU: 1, CPU: 0.03 (cores), memory: 0.012 (GB)> and queue priority of <100>.
+2026-12-02T16:35:05Z   ScalingReplicaSet   team-b-inference                                       Scaled up replica set team-b-inference-c9c997c9 from 0 to 1
+2026-12-02T16:35:05Z   Killing             team-a-batch-57d4b49dd-rgtmb                           Stopping container vllm-sim
+2026-12-02T16:35:05Z   SuccessfulCreate    team-b-inference-c9c997c9                              Created pod: team-b-inference-c9c997c9-grn5x
+2026-12-02T16:35:06Z   SuccessfulCreate    team-a-batch-57d4b49dd                                 Created pod: team-a-batch-57d4b49dd-cvb77
+2026-12-02T16:35:06Z   Scheduled           team-b-inference-c9c997c9-grn5x                        Successfully assigned pod kai-lab/team-b-inference-c9c997c9-grn5x to node llmops-control-plane at node-pool default
+2026-12-02T16:35:07Z   Bound               team-b-inference-c9c997c9-grn5x                        Pod bound successfully to node llmops-control-plane
+2026-12-02T16:35:08Z   Pulled              team-b-inference-c9c997c9-grn5x                        Container image "ghcr.io/llm-d/llm-d-inference-sim:v0.11.2" already present on machine and can be accessed by the pod
+2026-12-02T16:35:08Z   Created             team-b-inference-c9c997c9-grn5x                        Container created
+2026-12-02T16:35:13Z   Started             team-b-inference-c9c997c9-grn5x                        Container started
+2026-12-02T16:35:34Z   Unschedulable       pg-team-a-batch-c86a4275-e243-4486-a536-23c0a23d13da   PodSchedulingErrors: Resources were not found for pod kai-lab/team-a-batch-57d4b49dd-cvb77 due to: no nodes with enough resources were found: 1 node(s) didn't have enough resources: GPUs..
+2026-12-02T16:35:34Z   Unschedulable       team-a-batch-57d4b49dd-cvb77                           no nodes with enough resources were found: 1 node(s) didn't have enough resources: GPUs.

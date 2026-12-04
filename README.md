@@ -8,8 +8,9 @@ Every number in this repo comes from a real run, and the raw output sits next to
 |---|---|---|
 | Week 1 | vLLM simulator on Docker and kind, benchmarked with GuideLLM ($0) | ✅ Done |
 | Week 2 | Load-aware routing with llm-d's endpoint picker (Gateway API Inference Extension), Prometheus + Grafana ($0) | ✅ Done |
-| Next | KAI Scheduler: GPU queues and fair share between teams ($0) | Next |
-| Weeks 3–4 | Terraform: zonal GKE + NVIDIA L4 on spot. Same benchmark against real vLLM | Planned |
+| Week 2 | KAI Scheduler: GPU queues, quotas and reclaim between teams, on fake GPUs ($0) | ✅ Done |
+| Week 3 | Terraform: zonal GKE with a scale-to-zero NVIDIA L4 pool. The week 1 benchmark against real vLLM | ✅ Done |
+| Week 4 | Clean up the Terraform module, and the limits for the vLLM pod from the week 3 measurements | Next |
 | Month 2 | llm-d or KServe, autoscaling on vLLM metrics, DCGM, LiteLLM + Langfuse + OpenTelemetry, vLLM vs SGLang | Planned |
 | Month 3 | GPU FinOps: cost per million tokens, L4 spot vs on-demand vs serverless GPU vs a commercial API | Planned |
 
@@ -202,6 +203,110 @@ Versions: Gateway API Inference Extension CRDs v1.6.2, llm-d-router v1.0.0 (comm
 
 ---
 
+## Week 2, part 2: KAI Scheduler, and who gets the GPU back
+
+[KAI Scheduler](https://github.com/NVIDIA/KAI-Scheduler) 0.19.1 on the same kind cluster, with run:ai's [fake-gpu-operator](https://github.com/run-ai/fake-gpu-operator) 0.2.1 so the node advertises `nvidia.com/gpu: 2` without a real GPU. Two team queues under a parent, each with a guaranteed quota of 1 GPU and `limit: -1`, so a team may borrow free GPUs beyond its quota ([`queues.yaml`](week-02-kai/k8s/queues.yaml)).
+
+- **Team A** runs a batch job with 2 replicas and `priorityClassName: train` (preemptible), so it takes both GPUs: one in quota, one borrowed.
+- **Team B** then starts a live inference Deployment with 1 replica. In KAI a Deployment gets the `inference` class, which is never preempted.
+
+| Time | What happened |
+|---|---|
+| 18:34:49 | Team A starts. Both replicas run: 2 GPUs, 1 of them borrowed. |
+| 18:35:04 | Team B asks for 1 GPU. |
+| 18:35:05 | KAI evicts one Team A replica. |
+| 18:35:13 | Team B's pod is running, 9 seconds after the request. |
+| 18:35:34 on | Team A's replacement replica stays Pending: "didn't have enough resources: GPUs". |
+
+KAI's own explanation, from the event: *"Team A uses GPU: 2 with a quota of GPU: 1, fair-share of GPU: 1. Team B uses GPU: 0 with a quota of GPU: 1."* Full output: [`experiment.log`](week-02-kai/logs/experiment.log).
+
+**What I learned:** it's not an even split, it's quota. The second GPU was a loan, and it went back when Team B asked for what it was guaranteed. That's also why my first attempt failed with `NonPreemptibleOverQuota`: only a preemptible workload may borrow beyond its quota, because only it can be taken back. A live inference service can never be evicted, so it can never borrow.
+
+```bash
+./week-02-kai/install.sh
+./week-02-kai/experiment.sh
+```
+
+---
+
+## Week 3: Terraform, a real L4, and the same benchmark against real vLLM
+
+### The infrastructure
+
+A Terraform module ([`week-03-gke/terraform/`](week-03-gke/terraform/)) for one zonal GKE cluster:
+
+| Resource | Why |
+|---|---|
+| Dedicated VPC and subnet | Not the `default` network, which ships with rules that open SSH and RDP to the internet. No ingress rules at all. |
+| Node service account with `roles/container.defaultNodeServiceAccount` only | Without it, nodes run as the Compute default account, which has Editor on the whole project. |
+| Zonal cluster, control plane open only to my IP | Zonal so the $0.10/h management fee falls under the free tier credit. The IP is injected at run time by [`tf.sh`](week-03-gke/tf.sh), so it's never written to a file in a public repo. |
+| `system` pool: one e2-medium spot | GKE taints GPU nodes, so kube-dns and friends need a node of their own. |
+| `l4` pool: g2-standard-4 + 1 L4, **0 to 1 nodes**, in 3 zones | The apply never waits on GPU capacity. The cluster autoscaler adds a node only when a pod requests `nvidia.com/gpu`, in the first zone that has one (`location_policy = ANY`, `total_max_node_count = 1`). |
+
+Live prices from the Cloud Billing Catalog API ([`gpu_prices.py`](week-03-gke/gpu_prices.py)): g2-standard-4 is $0.707/h on demand and $0.423/h on spot in us-central1. Everything is destroyed at the end of each session; [`auto-proof-destroy.sh`](week-03-gke/auto-proof-destroy.sh) waits for the GPU, saves the proof, runs `terraform destroy` and checks that nothing is left.
+
+### Getting a GPU was the hard part
+
+Three sessions, and most of the time went to waiting for capacity, not to Kubernetes:
+
+1. **Spot L4 in us-central1-a:** up in 7:54 minutes, then preempted after 2.5 minutes, with no L4 left in the zone, spot or on demand. A GKE node pool operation that's still retrying can't be cancelled and blocks `terraform destroy`; resizing the managed instance group to 0 released it.
+2. **On-demand L4, same zone:** 5 failed attempts with `ZONE_RESOURCE_POOL_EXHAUSTED ... STOCKOUT`, then a node came up 14 minutes in. Capacity changes minute to minute.
+3. **The scale-to-zero pool across 3 zones:** `out of resources` in all three zones of us-central1, then all three in Mumbai (asia-south1), and the same for a T4 backup pool and a spot L4 pool. `gcloud beta compute advice capacity` gave Mumbai a 0.9 obtainability score for spot ([`l4-obtainability`](week-03-gke/logs/l4-obtainability-2026-12-04.log)), and spot still failed: it's a probability, not a reservation. After 82 minutes, a node came up in asia-south1-b:
+
+```
+|   0  NVIDIA L4   Off |   0MiB /  23034MiB |   0%   Default |
+NVIDIA-SMI 580.178.04   Driver Version: 580.178.04   CUDA Version: 13.0
+```
+
+([`gpu-smoke-proof`](week-03-gke/logs/gpu-smoke-proof-2026-12-04.log))
+
+### Result: the week 1 benchmark, on real vLLM
+
+[vLLM](https://github.com/vllm-project/vllm) v0.34.0 serving the same model the simulator pretended to serve, Qwen/Qwen2.5-0.5B-Instruct ([`vllm.yaml`](week-03-gke/k8s/vllm.yaml)), and GuideLLM 0.8.1 as a Job inside the cluster with the same load as week 1, plus 32 and 64 concurrent ([`guidellm-job.yaml`](week-03-gke/k8s/guidellm-job.yaml)).
+
+![Time to first token and output throughput versus concurrent requests: the week 1 simulator against vLLM on an L4](week-03-gke/charts/sim-vs-l4.svg)
+
+| Concurrent | TTFT mean (ms) | TTFT p95 (ms) | ITL mean (ms) | Output tok/s | Req/s |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 22.9 | 30.0 | 5.1 | 187.7 | 1.47 |
+| 2 | 35.2 | 45.7 | 5.1 | 366.9 | 2.87 |
+| 4 | 51.1 | 62.3 | 5.1 | 716.8 | 5.60 |
+| 5 | 53.4 | 63.5 | 5.2 | 874.7 | 6.83 |
+| 8 | 76.5 | 90.4 | 5.3 | 1,331.2 | 10.40 |
+| 16 | 126.7 | 154.1 | 5.9 | 2,252.8 | 17.60 |
+| 32 | 212.2 | 260.9 | 7.0 | 3,549.9 | 27.73 |
+| 64 | 352.5 | 445.7 | 9.8 | 4,915.2 | 38.40 |
+
+0 failed requests in every stage. Raw output: [`week3-l4-2026-12-04.json`](week-03-gke/results/week3-l4-2026-12-04.json), [`.csv`](week-03-gke/results/week3-l4-2026-12-04.csv); the table is generated by [`summarize.py`](week-03-gke/summarize.py).
+
+**What it shows:**
+- At 16 concurrent, the simulator (capped at 5 sequences) had users waiting 5.6 s for the first token at 212 tokens/s. vLLM on one L4 answers in 127 ms at 2,253 tokens/s.
+- **No knee up to 64.** Throughput keeps growing (2,253 → 3,550 → 4,915 tokens/s), but each doubling adds less. Inter-token latency goes from 5.1 to 9.8 ms: every decode step carries more sequences, so each step takes longer.
+- TTFT climbs from 23 to 353 ms but stays under half a second. My hypothesis: up to 64, every request fits in the running batch and nothing queues. I only sampled `vllm:num_requests_waiting` before and after the run (0 both times), not during it, so that's not proven yet.
+- vLLM pre-allocated 20,978 of 23,034 MiB on the card, mostly KV cache: room for 1,630,208 tokens ([`vllm-ready`](week-03-gke/results/vllm-ready-2026-12-04.log)). A 0.5B model barely touches an L4; the next step is a bigger model to find the knee.
+
+### A real bug: Kubernetes broke vLLM through an environment variable
+
+vLLM crashed on start with `ValueError: VLLM_PORT 'tcp://10.30.7.30:8000' appears to be a URI`. I'd named the Service `vllm`, so Kubernetes injected Docker-style service-link variables into the pod, including `VLLM_PORT=tcp://...`, and vLLM reads `VLLM_PORT` as its own setting. Fix: `enableServiceLinks: false` in the pod spec. I also set `strategy: Recreate`, because with one GPU a new pod can't start while the old one holds it.
+
+### Run week 3 yourself
+
+Needs a GCP project with GPU quota (`GPUS_ALL_REGIONS` ≥ 1 and the regional L4 quota). This creates paid resources.
+
+```bash
+cd week-03-gke
+./plan.sh
+./tf.sh apply lab.tfplan
+kubectl apply -f k8s/gpu-smoke.yaml
+kubectl apply -f k8s/vllm.yaml
+kubectl apply -f k8s/guidellm-job.yaml
+./tf.sh destroy
+```
+
+Versions: Terraform Google provider 8.12, GKE 1.36 (REGULAR channel), NVIDIA driver 580.178.04, vLLM v0.34.0, GuideLLM 0.8.1.
+
+---
+
 ## How I built this with Claude Code
 
 [Claude Code](https://claude.com/claude-code) did the typing: installs, YAML, scripts, running commands and collecting output. I kept the parts that don't delegate well: predicting, deciding and diagnosing.
@@ -231,6 +336,10 @@ I'm keeping my wrong predictions in, because they're where the learning happened
 | Pod memory for 512 concurrent requests | ~330Mi | 38.6 MiB peak on the first run, 34.1 MiB with the 40Mi limit. |
 | Week 2: Service vs EPP, with one weak pod | TTFT goes up a lot through the Service, since it can't see the weak pod. Lower through the EPP | ✓ on direction, but the difference was in the tail, not the median: p90 4.6 s → 1.0 s, p50 204 → 225 ms. |
 | Week 2: Grafana vs a live 1-second view in the terminal | The graphs will look different | ✓. Prometheus scrapes every 30 s and missed short spikes: 6 waiting on the weak pod, where the 1-second view saw 8. |
+| Week 2: Team B asks for its guaranteed GPU while Team A holds both | B gets a GPU | ✓. KAI evicted Team A's borrowed replica, and B was running 9 s later. |
+| Week 3: `terraform apply` with a spot L4 | 10–20 min, and the GPU comes up | Partly. 7:54 min and the GPU came up, then Google took it back after 2.5 minutes. |
+| Week 3: time from a pod requesting a GPU to `nvidia-smi` | 5–10 min | 82 min, all of it waiting for capacity. Once a card was free, about 1.5 min. |
+| Week 3: TTFT at 64 concurrent on the L4 | It will climb | ✓ on direction, 23 → 353 ms, but it stayed under half a second instead of jumping to seconds like the simulator. |
 
 **Break-and-fix drill:** the Docker context was silently switched to `default` while colima was running. It took me 13 minutes and one hint. I started with `ping` and `traceroute`; the error message itself named the socket path the client was trying to reach. Lesson: read the error before reaching for network tools.
 

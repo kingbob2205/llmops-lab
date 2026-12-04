@@ -1,0 +1,19 @@
+18 regions with L4
+  0.9  us-east1                 uptime=600s    us-east1-c
+  0.9  northamerica-northeast2  uptime=3600s   northamerica-northeast2-b
+  0.9  northamerica-northeast1  uptime=600s    northamerica-northeast1-c
+  0.9  me-central2              uptime=3600s   me-central2-a
+  0.9  europe-west6             uptime=3600s   europe-west6-c
+  0.9  asia-southeast1          uptime=60s     asia-southeast1-b
+  0.9  asia-south1              uptime=600s    asia-south1-b
+  0.9  asia-east1               uptime=3600s   asia-east1-a
+  0.5  us-central1              uptime=60s     us-central1-a
+ -1.0  us-west4                 uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  us-west1                 uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  us-east4                 uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  europe-west4             uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  europe-west3             uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  europe-west2             uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  europe-west1             uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  asia-northeast3          uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s
+ -1.0  asia-northeast1          uptime=        ERR ERROR: (gcloud.beta.compute.advice.capacity) HTTPError 400: Machine specification is not s

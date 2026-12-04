@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12">
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="450" y="24" text-anchor="middle" font-size="16" font-weight="600" fill="#222">Same benchmark, simulator on a laptop vs real vLLM on an NVIDIA L4</text>
+<text x="450" y="44" text-anchor="middle" fill="#555">Qwen2.5-0.5B-Instruct · GuideLLM 0.8.1 · 256 in / 128 out tokens · 30 s per stage · 0 failed requests</text>
+<text x="70" y="344" fill="#333" font-weight="600">Time to first token, mean (ms, log scale)</text>
+<line x1="70" x2="410" y1="300.0" y2="300.0" stroke="#eee"/>
+<text x="64" y="304.0" text-anchor="end" fill="#666">10</text>
+<line x1="70" x2="410" y1="220.0" y2="220.0" stroke="#eee"/>
+<text x="64" y="224.0" text-anchor="end" fill="#666">100</text>
+<line x1="70" x2="410" y1="140.0" y2="140.0" stroke="#eee"/>
+<text x="64" y="144.0" text-anchor="end" fill="#666">1,000</text>
+<line x1="70" x2="410" y1="60.0" y2="60.0" stroke="#eee"/>
+<text x="64" y="64.0" text-anchor="end" fill="#666">10,000</text>
+<text x="70.0" y="316" text-anchor="middle" fill="#666">1</text>
+<text x="126.7" y="316" text-anchor="middle" fill="#666">2</text>
+<text x="183.3" y="316" text-anchor="middle" fill="#666">4</text>
+<text x="240.0" y="316" text-anchor="middle" fill="#666">8</text>
+<text x="296.7" y="316" text-anchor="middle" fill="#666">16</text>
+<text x="353.3" y="316" text-anchor="middle" fill="#666">32</text>
+<text x="410.0" y="316" text-anchor="middle" fill="#666">64</text>
+<text x="240.0" y="330" text-anchor="middle" fill="#888">concurrent requests</text>
+<polyline points="70.0,194.7 126.7,195.4 183.3,195.4 201.6,195.3 240.0,119.4 296.7,80.0" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="70.0" cy="194.7" r="3.5" fill="#8a8a8a"><title>1 concurrent: 207.3</title></circle>
+<circle cx="126.7" cy="195.4" r="3.5" fill="#8a8a8a"><title>2 concurrent: 203.2</title></circle>
+<circle cx="183.3" cy="195.4" r="3.5" fill="#8a8a8a"><title>4 concurrent: 203.3</title></circle>
+<circle cx="201.6" cy="195.3" r="3.5" fill="#8a8a8a"><title>5 concurrent: 203.5</title></circle>
+<circle cx="240.0" cy="119.4" r="3.5" fill="#8a8a8a"><title>8 concurrent: 1,808.5</title></circle>
+<circle cx="296.7" cy="80.0" r="3.5" fill="#8a8a8a"><title>16 concurrent: 5,615.6</title></circle>
+<polyline points="70.0,271.2 126.7,256.2 183.3,243.4 201.6,241.8 240.0,229.3 296.7,211.8 353.3,193.9 410.0,176.2" fill="none" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="70.0" cy="271.2" r="3.5" fill="#2a6fdb"><title>1 concurrent: 22.9</title></circle>
+<circle cx="126.7" cy="256.2" r="3.5" fill="#2a6fdb"><title>2 concurrent: 35.2</title></circle>
+<circle cx="183.3" cy="243.4" r="3.5" fill="#2a6fdb"><title>4 concurrent: 51.1</title></circle>
+<circle cx="201.6" cy="241.8" r="3.5" fill="#2a6fdb"><title>5 concurrent: 53.4</title></circle>
+<circle cx="240.0" cy="229.3" r="3.5" fill="#2a6fdb"><title>8 concurrent: 76.5</title></circle>
+<circle cx="296.7" cy="211.8" r="3.5" fill="#2a6fdb"><title>16 concurrent: 126.7</title></circle>
+<circle cx="353.3" cy="193.9" r="3.5" fill="#2a6fdb"><title>32 concurrent: 212.2</title></circle>
+<circle cx="410.0" cy="176.2" r="3.5" fill="#2a6fdb"><title>64 concurrent: 352.5</title></circle>
+<text x="290.7" y="71.0" text-anchor="end" fill="#8a8a8a" font-weight="600">simulator (week 1)</text>
+<text x="404.0" y="167.2" text-anchor="end" fill="#2a6fdb" font-weight="600">vLLM on L4 (week 3)</text>
+<text x="520" y="344" fill="#333" font-weight="600">Output tokens per second (log scale)</text>
+<line x1="520" x2="860" y1="300.0" y2="300.0" stroke="#eee"/>
+<text x="514" y="304.0" text-anchor="end" fill="#666">10</text>
+<line x1="520" x2="860" y1="220.0" y2="220.0" stroke="#eee"/>
+<text x="514" y="224.0" text-anchor="end" fill="#666">100</text>
+<line x1="520" x2="860" y1="140.0" y2="140.0" stroke="#eee"/>
+<text x="514" y="144.0" text-anchor="end" fill="#666">1,000</text>
+<line x1="520" x2="860" y1="60.0" y2="60.0" stroke="#eee"/>
+<text x="514" y="64.0" text-anchor="end" fill="#666">10,000</text>
+<text x="520.0" y="316" text-anchor="middle" fill="#666">1</text>
+<text x="576.7" y="316" text-anchor="middle" fill="#666">2</text>
+<text x="633.3" y="316" text-anchor="middle" fill="#666">4</text>
+<text x="690.0" y="316" text-anchor="middle" fill="#666">8</text>
+<text x="746.7" y="316" text-anchor="middle" fill="#666">16</text>
+<text x="803.3" y="316" text-anchor="middle" fill="#666">32</text>
+<text x="860.0" y="316" text-anchor="middle" fill="#666">64</text>
+<text x="690.0" y="330" text-anchor="middle" fill="#888">concurrent requests</text>
+<polyline points="520.0,253.3 576.7,229.2 633.3,205.1 651.6,197.3 690.0,197.3 746.7,197.3" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="520.0" cy="253.3" r="3.5" fill="#8a8a8a"><title>1 concurrent: 38.4</title></circle>
+<circle cx="576.7" cy="229.2" r="3.5" fill="#8a8a8a"><title>2 concurrent: 76.8</title></circle>
+<circle cx="633.3" cy="205.1" r="3.5" fill="#8a8a8a"><title>4 concurrent: 153.6</title></circle>
+<circle cx="651.6" cy="197.3" r="3.5" fill="#8a8a8a"><title>5 concurrent: 192.0</title></circle>
+<circle cx="690.0" cy="197.3" r="3.5" fill="#8a8a8a"><title>8 concurrent: 192.0</title></circle>
+<circle cx="746.7" cy="197.3" r="3.5" fill="#8a8a8a"><title>16 concurrent: 192.0</title></circle>
+<polyline points="520.0,198.1 576.7,174.8 633.3,151.6 651.6,144.7 690.0,130.1 746.7,111.8 803.3,96.0 860.0,84.7" fill="none" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="520.0" cy="198.1" r="3.5" fill="#2a6fdb"><title>1 concurrent: 187.7</title></circle>
+<circle cx="576.7" cy="174.8" r="3.5" fill="#2a6fdb"><title>2 concurrent: 366.9</title></circle>
+<circle cx="633.3" cy="151.6" r="3.5" fill="#2a6fdb"><title>4 concurrent: 716.8</title></circle>
+<circle cx="651.6" cy="144.7" r="3.5" fill="#2a6fdb"><title>5 concurrent: 874.7</title></circle>
+<circle cx="690.0" cy="130.1" r="3.5" fill="#2a6fdb"><title>8 concurrent: 1,331.2</title></circle>
+<circle cx="746.7" cy="111.8" r="3.5" fill="#2a6fdb"><title>16 concurrent: 2,252.8</title></circle>
+<circle cx="803.3" cy="96.0" r="3.5" fill="#2a6fdb"><title>32 concurrent: 3,549.9</title></circle>
+<circle cx="860.0" cy="84.7" r="3.5" fill="#2a6fdb"><title>64 concurrent: 4,915.2</title></circle>
+<text x="740.7" y="188.3" text-anchor="end" fill="#8a8a8a" font-weight="600">simulator (week 1)</text>
+<text x="854.0" y="75.7" text-anchor="end" fill="#2a6fdb" font-weight="600">vLLM on L4 (week 3)</text>
+</svg>

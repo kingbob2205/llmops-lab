@@ -1,0 +1,14 @@
+  0.10000 USD/GiBy.mo Balanced PD Capacity
+  0.02181 USD/h       E2 Instance Core running in Americas
+  0.00292 USD/GiBy.h  E2 Instance Ram running in Americas
+  0.02499 USD/h       G2 Instance Core running in Americas
+  0.00293 USD/GiBy.h  G2 Instance Ram running in Americas
+  0.33520 USD/h       Nvidia L4 GPU attached to Spot Preemptible VMs running in Americas
+  0.56004 USD/h       Nvidia L4 GPU running in Americas
+  0.01309 USD/h       Spot Preemptible E2 Instance Core running in Americas
+  0.00175 USD/GiBy.h  Spot Preemptible E2 Instance Ram running in Americas
+  0.01495 USD/h       Spot Preemptible G2 Instance Core running in Americas
+  0.00175 USD/GiBy.h  Spot Preemptible G2 Instance Ram running in Americas
+  0.04000 USD/GiBy.mo Storage PD Capacity
+
+g2-standard-4 (1xL4, 4 vCPU, 16GB): spot 0.4230 USD/h, on-demand 0.7068 USD/h

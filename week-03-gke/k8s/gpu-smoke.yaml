@@ -1,0 +1,16 @@
+# Smoke test: one pod that requests one GPU and runs nvidia-smi once.
+# If it ends Completed and prints "NVIDIA L4", the GPU, the driver and Kubernetes work together.
+# GKE mounts the driver into the pod by itself (/usr/local/nvidia) and adds a toleration for the GPU node taint.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gpu-smoke
+spec:
+  restartPolicy: Never
+  containers:
+    - name: smi
+      image: nvidia/cuda:12.4.1-base-ubuntu22.04
+      command: ["/usr/local/nvidia/bin/nvidia-smi"]
+      resources:
+        limits:
+          nvidia.com/gpu: 1

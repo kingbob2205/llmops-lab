@@ -1,0 +1,1622 @@
+google_service_account.nodes: Refreshing state... [id=projects/hazav-ai-infra-lab/serviceAccounts/llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com]
+google_compute_network.vpc: Refreshing state... [id=projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc]
+google_compute_subnetwork.nodes: Refreshing state... [id=projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes]
+google_project_iam_member.nodes: Refreshing state... [id=hazav-ai-infra-lab/roles/container.defaultNodeServiceAccount/serviceAccount:llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com]
+google_container_cluster.lab: Refreshing state... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab]
+google_container_node_pool.gpu_t4: Refreshing state... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/t4]
+google_container_node_pool.gpu_l4_spot: Refreshing state... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4-spot]
+google_container_node_pool.system: Refreshing state... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/system]
+google_container_node_pool.gpu: Refreshing state... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # google_compute_network.vpc will be destroyed
+  - resource "google_compute_network" "vpc" {
+      - auto_create_subnetworks                   = false -> null
+      - bgp_always_compare_med                    = false -> null
+      - bgp_best_path_selection_mode              = "LEGACY" -> null
+      - delete_bgp_always_compare_med             = false -> null
+      - delete_default_routes_on_create           = false -> null
+      - deletion_policy                           = "DELETE" -> null
+      - enable_ula_internal_ipv6                  = false -> null
+      - id                                        = "projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc" -> null
+      - mtu                                       = 0 -> null
+      - name                                      = "llmops-lab-vpc" -> null
+      - network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL" -> null
+      - network_id                                = "8501720051303272706" -> null
+      - numeric_id                                = "8501720051303272706" -> null
+      - project                                   = "hazav-ai-infra-lab" -> null
+      - routing_mode                              = "REGIONAL" -> null
+      - self_link                                 = "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # google_compute_subnetwork.nodes will be destroyed
+  - resource "google_compute_subnetwork" "nodes" {
+      - allow_subnet_cidr_routes_overlap = false -> null
+      - creation_timestamp               = "2026-12-04T08:53:26.822-08:00" -> null
+      - deletion_policy                  = "DELETE" -> null
+      - gateway_address                  = "10.10.0.1" -> null
+      - id                               = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+      - ip_cidr_range                    = "10.10.0.0/24" -> null
+      - name                             = "llmops-lab-nodes" -> null
+      - network                          = "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc" -> null
+      - private_ip_google_access         = true -> null
+      - private_ipv6_google_access       = "DISABLE_GOOGLE_ACCESS" -> null
+      - project                          = "hazav-ai-infra-lab" -> null
+      - purpose                          = "PRIVATE" -> null
+      - region                           = "asia-south1" -> null
+      - self_link                        = "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+      - stack_type                       = "IPV4_ONLY" -> null
+      - subnetwork_id                    = 6189190228981272298 -> null
+        # (11 unchanged attributes hidden)
+
+      - secondary_ip_range {
+          - ip_cidr_range           = "10.20.0.0/16" -> null
+          - range_name              = "pods" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - secondary_ip_range {
+          - ip_cidr_range           = "10.30.0.0/20" -> null
+          - range_name              = "services" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # google_container_cluster.lab will be destroyed
+  - resource "google_container_cluster" "lab" {
+      - autopilot_privileged_admission           = [] -> null
+      - cluster_ipv4_cidr                        = "10.20.0.0/16" -> null
+      - default_max_pods_per_node                = 110 -> null
+      - deletion_policy                          = "DELETE" -> null
+      - deletion_protection                      = false -> null
+      - disable_l4_lb_firewall_reconciliation    = false -> null
+      - effective_labels                         = {
+          - "goog-terraform-provisioned" = "true"
+          - "lab"                        = "llmops"
+          - "lifecycle"                  = "destroy-nightly"
+          - "managed-by"                 = "terraform"
+        } -> null
+      - enable_autopilot                         = false -> null
+      - enable_cilium_clusterwide_network_policy = false -> null
+      - enable_fqdn_network_policy               = false -> null
+      - enable_intranode_visibility              = false -> null
+      - enable_kubernetes_alpha                  = false -> null
+      - enable_l4_ilb_subsetting                 = false -> null
+      - enable_legacy_abac                       = false -> null
+      - enable_multi_networking                  = false -> null
+      - enable_shielded_nodes                    = true -> null
+      - enable_tpu                               = false -> null
+      - endpoint                                 = "<IP>" -> null
+      - id                                       = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab" -> null
+      - initial_node_count                       = 0 -> null
+      - label_fingerprint                        = "0729fbb4" -> null
+      - location                                 = "asia-south1-a" -> null
+      - logging_service                          = "logging.googleapis.com/kubernetes" -> null
+      - master_version                           = "1.36.4-gke.2377000" -> null
+      - monitoring_service                       = "monitoring.googleapis.com/kubernetes" -> null
+      - name                                     = "llmops-lab" -> null
+      - network                                  = "projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc" -> null
+      - networking_mode                          = "VPC_NATIVE" -> null
+      - node_locations                           = [] -> null
+      - node_version                             = "1.36.4-gke.2377000" -> null
+      - project                                  = "hazav-ai-infra-lab" -> null
+      - resource_labels                          = {
+          - "lab"        = "llmops"
+          - "lifecycle"  = "destroy-nightly"
+          - "managed-by" = "terraform"
+        } -> null
+      - self_link                                = "https://container.googleapis.com/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/clusters/llmops-lab" -> null
+      - services_ipv4_cidr                       = "10.30.0.0/20" -> null
+      - subnetwork                               = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+      - terraform_labels                         = {
+          - "goog-terraform-provisioned" = "true"
+          - "lab"                        = "llmops"
+          - "lifecycle"                  = "destroy-nightly"
+          - "managed-by"                 = "terraform"
+        } -> null
+        # (6 unchanged attributes hidden)
+
+      - addons_config {
+          - dns_cache_config {
+              - enabled = true -> null
+            }
+          - gce_persistent_disk_csi_driver_config {
+              - enabled = true -> null
+            }
+          - gcp_filestore_csi_driver_config {
+              - enabled = true -> null
+            }
+          - http_load_balancing {
+              - disabled = true -> null
+            }
+          - network_policy_config {
+              - disabled = true -> null
+            }
+          - node_readiness_config {
+              - enabled = false -> null
+            }
+          - slurm_operator_config {
+              - enabled = false -> null
+            }
+        }
+
+      - anonymous_authentication_config {
+          - mode = "LIMITED" -> null
+        }
+
+      - binary_authorization {
+          - enabled         = false -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - cluster_autoscaling {
+          - auto_provisioning_locations   = [] -> null
+          - autoscaling_profile           = "BALANCED" -> null
+          - default_compute_class_enabled = false -> null
+          - enabled                       = false -> null
+
+          - auto_provisioning_defaults {
+              - disk_size         = 0 -> null
+              - image_type        = "COS_CONTAINERD" -> null
+              - oauth_scopes      = [
+                  - "https://www.googleapis.com/auth/devstorage.read_only",
+                  - "https://www.googleapis.com/auth/logging.write",
+                  - "https://www.googleapis.com/auth/monitoring",
+                  - "https://www.googleapis.com/auth/service.management.readonly",
+                  - "https://www.googleapis.com/auth/servicecontrol",
+                  - "https://www.googleapis.com/auth/trace.append",
+                ] -> null
+              - service_account   = "default" -> null
+                # (3 unchanged attributes hidden)
+
+              - management {
+                  - auto_repair     = true -> null
+                  - auto_upgrade    = true -> null
+                  - upgrade_options = [] -> null
+                }
+            }
+        }
+
+      - control_plane_endpoints_config {
+          - dns_endpoint_config {
+              - allow_external_traffic    = false -> null
+              - enable_k8s_certs_via_dns  = false -> null
+              - enable_k8s_tokens_via_dns = false -> null
+              - endpoint                  = "gke-2e0d3192a0d74600953f4d89e9c544baa93e-748716080333.asia-south1-a.gke.goog" -> null
+            }
+          - ip_endpoints_config {
+              - enabled = true -> null
+            }
+        }
+
+      - database_encryption {
+          - state    = "DECRYPTED" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - default_snat_status {
+          - disabled = false -> null
+        }
+
+      - enterprise_config {
+          - cluster_tier = "STANDARD" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - ip_allocation_policy {
+          - cluster_ipv4_cidr_block       = "10.20.0.0/16" -> null
+          - cluster_secondary_range_name  = "pods" -> null
+          - services_ipv4_cidr_block      = "10.30.0.0/20" -> null
+          - services_secondary_range_name = "services" -> null
+          - stack_type                    = "IPV4" -> null
+
+          - network_tier_config {
+              - network_tier = "NETWORK_TIER_DEFAULT" -> null
+            }
+
+          - pod_cidr_overprovision_config {
+              - disabled = false -> null
+            }
+        }
+
+      - logging_config {
+          - enable_components = [
+              - "SYSTEM_COMPONENTS",
+            ] -> null
+        }
+
+      - master_auth {
+          - cluster_ca_certificate = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVMVENDQXBXZ0F3SUJBZ0lSQU4vcTh1QnVrSm03N2VFWGp3ajY1TW93RFFZSktvWklodmNOQVFFTEJRQXcKTHpFdE1Dc0dBMVVFQXhNa1pXSTFaR00yWmpjdFl6VmlNUzAwT0RNMExXSTNPREF0WldObFlqTmpORGhrTldRNApNQ0FYRFRJMk1USXdOREUxTlRReE1Wb1lEekl3TlRZeE1USTJNVFkxTkRFeFdqQXZNUzB3S3dZRFZRUURFeVJsCllqVmtZelptTnkxak5XSXhMVFE0TXpRdFlqYzRNQzFsWTJWaU0yTTBPR1ExWkRnd2dnR2lNQTBHQ1NxR1NJYjMKRFFFQkFRVUFBNElCandBd2dnR0tBb0lCZ1FEZnRkY1g3aFBEVlVBeWhwNEJRY0MwajIzTHNwa3MremZwa3JaVwptalQwYklRYmhYdmN2anUwQWF0dkJzNnZTaGo2VU9OQkZKRXY3V2FsakxnZlc2emM0QkFDS3JaSEc2dkJ5NEM1Cm9IQXRWQnE0RUk4dENZRldlbEtVWlBlOE5nVVJ5aW9hd2t2UDhTUjhYVnZoc3U0em1kamtlUVJJOCsrczBJbTkKTnBlTnh6SlhRNDlJTDhkd0xOdjhWbFNuL1VURHljTElndi9MOWh1Nk51MFdCdzFidStPZkk1dm80TkFub3RIUQpEVy9UcThVRkRDdFBNOTNURSt6c3ZsWjVQT2k2Y3NkeUUvUTc2WEtmcUtUa3JyOE1SWWU0dUlZR0VJUmNZMWhmCkNqeGJ4Yjh4bjYvelplRUtpcjc3MDYrQXlqays0SjBwWkhDaGdhYS92UXFpdy94VDQ2dkwwZFJ4RE1zeG1Rd1oKT0J3ZVFxUDdCb25jTUpiRm5JK0E0UFBpVEYzNWxmWUxCcVhQeVJmalN3ZE9CN0s0S1BNdGxZQ1hjblVSdFQ0UwpRNWhhV1V5SjFMa0R0NHQvMlFpUHBZdi9zaGNrRmltSFdyb29vbWVGSndTbmJuL0tvbitrU00zNFlTVjROOS9SCjZxVTJncmpvVDdZSGlEQlN1NHFGcThKTTNoRUNBd0VBQWFOQ01FQXdEZ1lEVlIwUEFRSC9CQVFEQWdJRU1BOEcKQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGUG15WUoweE5ITjUrY0ZZaVdKZUx6MlFBanB0TUEwRwpDU3FHU0liM0RRRUJDd1VBQTRJQmdRREd0VEx6SjJvSUd0V0dRTWtlWVVnUGVEeGsvU2RBL0FJdktxWWNGalBPCndOT0hZcGlGeXJtakJuYlhCcEhnMjVDeHRsdmtSenl3Wkc1M2t5a0MrWW1xTGtNclM3RXhJUkJ5M2ZUZjlUb1oKY3I2bElqTHQ1bWRtZ2hrR3FUZlNmNDVKUDJHSW5PV3hjM1N5WnUvUXNoeXZCSkFsVVgxVytzMm96aDR0S0R4UApyazVkTW5RaFp0VlpsRWQ3SU0rdVdPa2RJNDdmMHVpSjhWbTZUbjB0dm41NkdIQVFwdG43dFlhcTFybVlIZmpBCk9Sc3hqWnFsR2tKc3JSSGE2VnAyb1ZHdTRpamtteGxHTlM2OHJLMXZxQTJDb2JxSFdYQlZYTFcrYkw4d2FSeTAKSVo4ODdoZzZSU2o1RDhNcDdGc0dUalNYYWpQai9sdzBxa0RiQkd6WG9jQXRSek9SRVQ1SlExZXZyZHNBUmZ6NApvYlROa2pXZFVWTGJCd3hJNVRUalZESG9QanJhNUcvTW5JOENIUGhyRzh4U3FtbkkybHdnblREekxFZWdjZnZ1CnQ5VXhReW5RRFRPbkxiVHFJd3E1Z05ualVDU2JKUVF0THFWM3p1TlUvNDB4TkxHSGdmcyt3N2JmNmUyMW4rYkYKS2ZBK2RwMG9OVitCeVp2bTJCeFJWZEU9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K" -> null
+            # (2 unchanged attributes hidden)
+
+          - client_certificate_config {
+              - issue_client_certificate = false -> null
+            }
+        }
+
+      - master_authorized_networks_config {
+          - gcp_public_cidrs_access_enabled      = false -> null
+          - private_endpoint_enforcement_enabled = false -> null
+
+          - cidr_blocks {
+              - cidr_block   = "<IP>/32" -> null
+              - display_name = "lab laptop" -> null
+            }
+        }
+
+      - monitoring_config {
+          - enable_components = [
+              - "SYSTEM_COMPONENTS",
+            ] -> null
+
+          - advanced_datapath_observability_config {
+              - enable_metrics = false -> null
+              - enable_relay   = false -> null
+            }
+
+          - managed_prometheus {
+              - enabled = false -> null
+            }
+        }
+
+      - network_policy {
+          - enabled  = false -> null
+          - provider = "PROVIDER_UNSPECIFIED" -> null
+        }
+
+      - node_config {
+          - disk_size_gb                = 100 -> null
+          - disk_type                   = "pd-balanced" -> null
+          - effective_taints            = [] -> null
+          - enable_confidential_storage = false -> null
+          - flex_start                  = false -> null
+          - image_type                  = "COS_CONTAINERD" -> null
+          - labels                      = {
+              - "lab"        = "llmops"
+              - "lifecycle"  = "destroy-nightly"
+              - "managed-by" = "terraform"
+              - "pool"       = "l4"
+            } -> null
+          - local_ssd_count             = 0 -> null
+          - logging_variant             = "DEFAULT" -> null
+          - machine_type                = "g2-standard-4" -> null
+          - metadata                    = {
+              - "disable-legacy-endpoints" = "true"
+            } -> null
+          - oauth_scopes                = [
+              - "https://www.googleapis.com/auth/cloud-platform",
+            ] -> null
+          - preemptible                 = false -> null
+          - resource_labels             = {
+              - "goog-gke-accelerator-type"             = "nvidia-l4"
+              - "goog-gke-node-pool-provisioning-model" = "on-demand"
+            } -> null
+          - resource_manager_tags       = {} -> null
+          - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+          - spot                        = false -> null
+          - storage_pools               = [] -> null
+          - tags                        = [] -> null
+            # (6 unchanged attributes hidden)
+
+          - boot_disk {
+              - disk_type              = "pd-balanced" -> null
+              - provisioned_iops       = 0 -> null
+              - provisioned_throughput = 0 -> null
+              - size_gb                = 100 -> null
+            }
+
+          - guest_accelerator {
+              - count              = 1 -> null
+              - type               = "nvidia-l4" -> null
+                # (1 unchanged attribute hidden)
+
+              - gpu_driver_installation_config {
+                  - gpu_driver_version = "LATEST" -> null
+                }
+            }
+
+          - kubelet_config {
+              - allowed_unsafe_sysctls                      = [] -> null
+              - container_log_max_files                     = 0 -> null
+              - cpu_cfs_quota                               = false -> null
+              - eviction_max_pod_grace_period_seconds       = 0 -> null
+              - image_gc_high_threshold_percent             = 0 -> null
+              - image_gc_low_threshold_percent              = 0 -> null
+              - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+              - max_parallel_image_pulls                    = 3 -> null
+              - pod_pids_limit                              = 0 -> null
+              - shutdown_grace_period_critical_pods_seconds = 0 -> null
+              - shutdown_grace_period_seconds               = 0 -> null
+              - single_process_oom_kill                     = false -> null
+                # (5 unchanged attributes hidden)
+            }
+
+          - node_image_config {
+              - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+              - image_project = "gke-node-images" -> null
+            }
+
+          - shielded_instance_config {
+              - enable_integrity_monitoring = true -> null
+              - enable_secure_boot          = true -> null
+            }
+
+          - windows_node_config {
+                # (1 unchanged attribute hidden)
+            }
+
+          - workload_metadata_config {
+              - mode = "GKE_METADATA" -> null
+            }
+        }
+
+      - node_creation_config {
+          - node_creation_mode = "VIA_KUBELET" -> null
+        }
+
+      - node_pool {
+          - ignore_node_count_changes   = false -> null
+          - initial_node_count          = 0 -> null
+          - instance_group_urls         = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-l4-41375855-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-l4-fe9a5a28-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroupManagers/gke-llmops-lab-l4-555d781b-grp",
+            ] -> null
+          - managed_instance_group_urls = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-l4-41375855-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-l4-fe9a5a28-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroups/gke-llmops-lab-l4-555d781b-grp",
+            ] -> null
+          - max_pods_per_node           = 110 -> null
+          - name                        = "l4" -> null
+          - node_count                  = 0 -> null
+          - node_locations              = [
+              - "asia-south1-a",
+              - "asia-south1-b",
+              - "asia-south1-c",
+            ] -> null
+          - version                     = "1.36.4-gke.2377000" -> null
+            # (1 unchanged attribute hidden)
+
+          - autoscaling {
+              - location_policy      = "ANY" -> null
+              - max_node_count       = 0 -> null
+              - min_node_count       = 0 -> null
+              - total_max_node_count = 1 -> null
+              - total_min_node_count = 0 -> null
+            }
+
+          - management {
+              - auto_repair  = true -> null
+              - auto_upgrade = true -> null
+            }
+
+          - network_config {
+              - create_pod_range            = false -> null
+              - enable_private_nodes        = false -> null
+              - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+              - pod_range                   = "pods" -> null
+              - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - node_config {
+              - disk_size_gb                = 100 -> null
+              - disk_type                   = "pd-balanced" -> null
+              - effective_taints            = [] -> null
+              - enable_confidential_storage = false -> null
+              - flex_start                  = false -> null
+              - image_type                  = "COS_CONTAINERD" -> null
+              - labels                      = {
+                  - "lab"        = "llmops"
+                  - "lifecycle"  = "destroy-nightly"
+                  - "managed-by" = "terraform"
+                  - "pool"       = "l4"
+                } -> null
+              - local_ssd_count             = 0 -> null
+              - logging_variant             = "DEFAULT" -> null
+              - machine_type                = "g2-standard-4" -> null
+              - metadata                    = {
+                  - "disable-legacy-endpoints" = "true"
+                } -> null
+              - oauth_scopes                = [
+                  - "https://www.googleapis.com/auth/cloud-platform",
+                ] -> null
+              - preemptible                 = false -> null
+              - resource_labels             = {
+                  - "goog-gke-accelerator-type"             = "nvidia-l4"
+                  - "goog-gke-node-pool-provisioning-model" = "on-demand"
+                } -> null
+              - resource_manager_tags       = {} -> null
+              - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+              - spot                        = false -> null
+              - storage_pools               = [] -> null
+              - tags                        = [] -> null
+                # (6 unchanged attributes hidden)
+
+              - boot_disk {
+                  - disk_type              = "pd-balanced" -> null
+                  - provisioned_iops       = 0 -> null
+                  - provisioned_throughput = 0 -> null
+                  - size_gb                = 100 -> null
+                }
+
+              - guest_accelerator {
+                  - count              = 1 -> null
+                  - type               = "nvidia-l4" -> null
+                    # (1 unchanged attribute hidden)
+
+                  - gpu_driver_installation_config {
+                      - gpu_driver_version = "LATEST" -> null
+                    }
+                }
+
+              - kubelet_config {
+                  - allowed_unsafe_sysctls                      = [] -> null
+                  - container_log_max_files                     = 0 -> null
+                  - cpu_cfs_quota                               = false -> null
+                  - eviction_max_pod_grace_period_seconds       = 0 -> null
+                  - image_gc_high_threshold_percent             = 0 -> null
+                  - image_gc_low_threshold_percent              = 0 -> null
+                  - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+                  - max_parallel_image_pulls                    = 3 -> null
+                  - pod_pids_limit                              = 0 -> null
+                  - shutdown_grace_period_critical_pods_seconds = 0 -> null
+                  - shutdown_grace_period_seconds               = 0 -> null
+                  - single_process_oom_kill                     = false -> null
+                    # (5 unchanged attributes hidden)
+                }
+
+              - node_image_config {
+                  - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+                  - image_project = "gke-node-images" -> null
+                }
+
+              - shielded_instance_config {
+                  - enable_integrity_monitoring = true -> null
+                  - enable_secure_boot          = true -> null
+                }
+
+              - windows_node_config {
+                    # (1 unchanged attribute hidden)
+                }
+
+              - workload_metadata_config {
+                  - mode = "GKE_METADATA" -> null
+                }
+            }
+
+          - upgrade_settings {
+              - max_surge       = 1 -> null
+              - max_unavailable = 0 -> null
+              - strategy        = "SURGE" -> null
+            }
+        }
+      - node_pool {
+          - ignore_node_count_changes   = false -> null
+          - initial_node_count          = 0 -> null
+          - instance_group_urls         = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-l4-spot-6b120070-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-l4-spot-81b4f4fc-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroupManagers/gke-llmops-lab-l4-spot-628fcca9-grp",
+            ] -> null
+          - managed_instance_group_urls = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-l4-spot-6b120070-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-l4-spot-81b4f4fc-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroups/gke-llmops-lab-l4-spot-628fcca9-grp",
+            ] -> null
+          - max_pods_per_node           = 110 -> null
+          - name                        = "l4-spot" -> null
+          - node_count                  = 0 -> null
+          - node_locations              = [
+              - "asia-south1-a",
+              - "asia-south1-b",
+              - "asia-south1-c",
+            ] -> null
+          - version                     = "1.36.4-gke.2377000" -> null
+            # (1 unchanged attribute hidden)
+
+          - autoscaling {
+              - location_policy      = "ANY" -> null
+              - max_node_count       = 0 -> null
+              - min_node_count       = 0 -> null
+              - total_max_node_count = 1 -> null
+              - total_min_node_count = 0 -> null
+            }
+
+          - management {
+              - auto_repair  = true -> null
+              - auto_upgrade = true -> null
+            }
+
+          - network_config {
+              - create_pod_range            = false -> null
+              - enable_private_nodes        = false -> null
+              - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+              - pod_range                   = "pods" -> null
+              - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - node_config {
+              - disk_size_gb                = 100 -> null
+              - disk_type                   = "pd-balanced" -> null
+              - effective_taints            = [] -> null
+              - enable_confidential_storage = false -> null
+              - flex_start                  = false -> null
+              - image_type                  = "COS_CONTAINERD" -> null
+              - labels                      = {
+                  - "lab"        = "llmops"
+                  - "lifecycle"  = "destroy-nightly"
+                  - "managed-by" = "terraform"
+                  - "pool"       = "l4-spot"
+                } -> null
+              - local_ssd_count             = 0 -> null
+              - logging_variant             = "DEFAULT" -> null
+              - machine_type                = "g2-standard-4" -> null
+              - metadata                    = {
+                  - "disable-legacy-endpoints" = "true"
+                } -> null
+              - oauth_scopes                = [
+                  - "https://www.googleapis.com/auth/cloud-platform",
+                ] -> null
+              - preemptible                 = false -> null
+              - resource_labels             = {
+                  - "goog-gke-accelerator-type"             = "nvidia-l4"
+                  - "goog-gke-node-pool-provisioning-model" = "spot"
+                } -> null
+              - resource_manager_tags       = {} -> null
+              - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+              - spot                        = true -> null
+              - storage_pools               = [] -> null
+              - tags                        = [] -> null
+                # (6 unchanged attributes hidden)
+
+              - boot_disk {
+                  - disk_type              = "pd-balanced" -> null
+                  - provisioned_iops       = 0 -> null
+                  - provisioned_throughput = 0 -> null
+                  - size_gb                = 100 -> null
+                }
+
+              - guest_accelerator {
+                  - count              = 1 -> null
+                  - type               = "nvidia-l4" -> null
+                    # (1 unchanged attribute hidden)
+
+                  - gpu_driver_installation_config {
+                      - gpu_driver_version = "LATEST" -> null
+                    }
+                }
+
+              - kubelet_config {
+                  - allowed_unsafe_sysctls                      = [] -> null
+                  - container_log_max_files                     = 0 -> null
+                  - cpu_cfs_quota                               = false -> null
+                  - eviction_max_pod_grace_period_seconds       = 0 -> null
+                  - image_gc_high_threshold_percent             = 0 -> null
+                  - image_gc_low_threshold_percent              = 0 -> null
+                  - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+                  - max_parallel_image_pulls                    = 3 -> null
+                  - pod_pids_limit                              = 0 -> null
+                  - shutdown_grace_period_critical_pods_seconds = 0 -> null
+                  - shutdown_grace_period_seconds               = 0 -> null
+                  - single_process_oom_kill                     = false -> null
+                    # (5 unchanged attributes hidden)
+                }
+
+              - node_image_config {
+                  - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+                  - image_project = "gke-node-images" -> null
+                }
+
+              - shielded_instance_config {
+                  - enable_integrity_monitoring = true -> null
+                  - enable_secure_boot          = true -> null
+                }
+
+              - windows_node_config {
+                    # (1 unchanged attribute hidden)
+                }
+
+              - workload_metadata_config {
+                  - mode = "GKE_METADATA" -> null
+                }
+            }
+
+          - upgrade_settings {
+              - max_surge       = 1 -> null
+              - max_unavailable = 0 -> null
+              - strategy        = "SURGE" -> null
+            }
+        }
+      - node_pool {
+          - ignore_node_count_changes   = false -> null
+          - initial_node_count          = 1 -> null
+          - instance_group_urls         = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-system-1b7220fd-grp",
+            ] -> null
+          - managed_instance_group_urls = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-system-1b7220fd-grp",
+            ] -> null
+          - max_pods_per_node           = 110 -> null
+          - name                        = "system" -> null
+          - node_count                  = 1 -> null
+          - node_locations              = [
+              - "asia-south1-a",
+            ] -> null
+          - version                     = "1.36.4-gke.2377000" -> null
+            # (1 unchanged attribute hidden)
+
+          - management {
+              - auto_repair  = true -> null
+              - auto_upgrade = true -> null
+            }
+
+          - network_config {
+              - create_pod_range            = false -> null
+              - enable_private_nodes        = false -> null
+              - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+              - pod_range                   = "pods" -> null
+              - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - node_config {
+              - disk_size_gb                = 30 -> null
+              - disk_type                   = "pd-standard" -> null
+              - effective_taints            = [] -> null
+              - enable_confidential_storage = false -> null
+              - flex_start                  = false -> null
+              - image_type                  = "COS_CONTAINERD" -> null
+              - labels                      = {
+                  - "lab"        = "llmops"
+                  - "lifecycle"  = "destroy-nightly"
+                  - "managed-by" = "terraform"
+                } -> null
+              - local_ssd_count             = 0 -> null
+              - logging_variant             = "DEFAULT" -> null
+              - machine_type                = "e2-medium" -> null
+              - metadata                    = {
+                  - "disable-legacy-endpoints" = "true"
+                } -> null
+              - oauth_scopes                = [
+                  - "https://www.googleapis.com/auth/cloud-platform",
+                ] -> null
+              - preemptible                 = false -> null
+              - resource_labels             = {
+                  - "goog-gke-node-pool-provisioning-model" = "spot"
+                } -> null
+              - resource_manager_tags       = {} -> null
+              - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+              - spot                        = true -> null
+              - storage_pools               = [] -> null
+              - tags                        = [] -> null
+                # (6 unchanged attributes hidden)
+
+              - boot_disk {
+                  - disk_type              = "pd-standard" -> null
+                  - provisioned_iops       = 0 -> null
+                  - provisioned_throughput = 0 -> null
+                  - size_gb                = 30 -> null
+                }
+
+              - kubelet_config {
+                  - allowed_unsafe_sysctls                      = [] -> null
+                  - container_log_max_files                     = 0 -> null
+                  - cpu_cfs_quota                               = false -> null
+                  - eviction_max_pod_grace_period_seconds       = 0 -> null
+                  - image_gc_high_threshold_percent             = 0 -> null
+                  - image_gc_low_threshold_percent              = 0 -> null
+                  - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+                  - max_parallel_image_pulls                    = 2 -> null
+                  - pod_pids_limit                              = 0 -> null
+                  - shutdown_grace_period_critical_pods_seconds = 0 -> null
+                  - shutdown_grace_period_seconds               = 0 -> null
+                  - single_process_oom_kill                     = false -> null
+                    # (5 unchanged attributes hidden)
+                }
+
+              - node_image_config {
+                  - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-pre" -> null
+                  - image_project = "gke-node-images" -> null
+                }
+
+              - shielded_instance_config {
+                  - enable_integrity_monitoring = true -> null
+                  - enable_secure_boot          = true -> null
+                }
+
+              - windows_node_config {
+                    # (1 unchanged attribute hidden)
+                }
+
+              - workload_metadata_config {
+                  - mode = "GKE_METADATA" -> null
+                }
+            }
+
+          - upgrade_settings {
+              - max_surge       = 1 -> null
+              - max_unavailable = 0 -> null
+              - strategy        = "SURGE" -> null
+            }
+        }
+      - node_pool {
+          - ignore_node_count_changes   = false -> null
+          - initial_node_count          = 0 -> null
+          - instance_group_urls         = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-t4-bc3876f7-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-t4-997ec64b-grp",
+            ] -> null
+          - managed_instance_group_urls = [
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-t4-bc3876f7-grp",
+              - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-t4-997ec64b-grp",
+            ] -> null
+          - max_pods_per_node           = 110 -> null
+          - name                        = "t4" -> null
+          - node_count                  = 0 -> null
+          - node_locations              = [
+              - "asia-south1-a",
+              - "asia-south1-b",
+            ] -> null
+          - version                     = "1.36.4-gke.2377000" -> null
+            # (1 unchanged attribute hidden)
+
+          - autoscaling {
+              - location_policy      = "ANY" -> null
+              - max_node_count       = 0 -> null
+              - min_node_count       = 0 -> null
+              - total_max_node_count = 1 -> null
+              - total_min_node_count = 0 -> null
+            }
+
+          - management {
+              - auto_repair  = true -> null
+              - auto_upgrade = true -> null
+            }
+
+          - network_config {
+              - create_pod_range            = false -> null
+              - enable_private_nodes        = false -> null
+              - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+              - pod_range                   = "pods" -> null
+              - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+                # (1 unchanged attribute hidden)
+            }
+
+          - node_config {
+              - disk_size_gb                = 100 -> null
+              - disk_type                   = "pd-balanced" -> null
+              - effective_taints            = [] -> null
+              - enable_confidential_storage = false -> null
+              - flex_start                  = false -> null
+              - image_type                  = "COS_CONTAINERD" -> null
+              - labels                      = {
+                  - "lab"        = "llmops"
+                  - "lifecycle"  = "destroy-nightly"
+                  - "managed-by" = "terraform"
+                  - "pool"       = "t4"
+                } -> null
+              - local_ssd_count             = 0 -> null
+              - logging_variant             = "DEFAULT" -> null
+              - machine_type                = "n1-standard-4" -> null
+              - metadata                    = {
+                  - "disable-legacy-endpoints" = "true"
+                } -> null
+              - oauth_scopes                = [
+                  - "https://www.googleapis.com/auth/cloud-platform",
+                ] -> null
+              - preemptible                 = false -> null
+              - resource_labels             = {
+                  - "goog-gke-accelerator-type"             = "nvidia-tesla-t4"
+                  - "goog-gke-node-pool-provisioning-model" = "on-demand"
+                } -> null
+              - resource_manager_tags       = {} -> null
+              - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+              - spot                        = false -> null
+              - storage_pools               = [] -> null
+              - tags                        = [] -> null
+                # (6 unchanged attributes hidden)
+
+              - boot_disk {
+                  - disk_type              = "pd-balanced" -> null
+                  - provisioned_iops       = 0 -> null
+                  - provisioned_throughput = 0 -> null
+                  - size_gb                = 100 -> null
+                }
+
+              - guest_accelerator {
+                  - count              = 1 -> null
+                  - type               = "nvidia-tesla-t4" -> null
+                    # (1 unchanged attribute hidden)
+
+                  - gpu_driver_installation_config {
+                      - gpu_driver_version = "LATEST" -> null
+                    }
+                }
+
+              - kubelet_config {
+                  - allowed_unsafe_sysctls                      = [] -> null
+                  - container_log_max_files                     = 0 -> null
+                  - cpu_cfs_quota                               = false -> null
+                  - eviction_max_pod_grace_period_seconds       = 0 -> null
+                  - image_gc_high_threshold_percent             = 0 -> null
+                  - image_gc_low_threshold_percent              = 0 -> null
+                  - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+                  - max_parallel_image_pulls                    = 3 -> null
+                  - pod_pids_limit                              = 0 -> null
+                  - shutdown_grace_period_critical_pods_seconds = 0 -> null
+                  - shutdown_grace_period_seconds               = 0 -> null
+                  - single_process_oom_kill                     = false -> null
+                    # (5 unchanged attributes hidden)
+                }
+
+              - node_image_config {
+                  - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+                  - image_project = "gke-node-images" -> null
+                }
+
+              - shielded_instance_config {
+                  - enable_integrity_monitoring = true -> null
+                  - enable_secure_boot          = true -> null
+                }
+
+              - windows_node_config {
+                    # (1 unchanged attribute hidden)
+                }
+
+              - workload_metadata_config {
+                  - mode = "GKE_METADATA" -> null
+                }
+            }
+
+          - upgrade_settings {
+              - max_surge       = 1 -> null
+              - max_unavailable = 0 -> null
+              - strategy        = "SURGE" -> null
+            }
+        }
+
+      - node_pool_auto_config {
+          - resource_manager_tags = {} -> null
+
+          - node_kubelet_config {
+              - insecure_kubelet_readonly_port_enabled = "FALSE" -> null
+            }
+        }
+
+      - node_pool_defaults {
+          - node_config_defaults {
+              - insecure_kubelet_readonly_port_enabled = "FALSE" -> null
+              - logging_variant                        = "DEFAULT" -> null
+            }
+        }
+
+      - notification_config {
+          - pubsub {
+              - enabled = false -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - pod_autoscaling {
+          - hpa_profile = "PERFORMANCE" -> null
+        }
+
+      - private_cluster_config {
+          - enable_private_endpoint     = false -> null
+          - enable_private_nodes        = false -> null
+          - private_endpoint            = "10.10.0.2" -> null
+          - public_endpoint             = "<IP>" -> null
+            # (3 unchanged attributes hidden)
+
+          - master_global_access_config {
+              - enabled = false -> null
+            }
+        }
+
+      - rbac_binding_config {
+          - enable_insecure_binding_system_authenticated   = true -> null
+          - enable_insecure_binding_system_unauthenticated = true -> null
+        }
+
+      - release_channel {
+          - channel = "REGULAR" -> null
+        }
+
+      - secret_manager_config {
+          - enabled = false -> null
+        }
+
+      - secret_sync_config {
+          - enabled = false -> null
+        }
+
+      - security_posture_config {
+          - mode               = "BASIC" -> null
+          - vulnerability_mode = "VULNERABILITY_MODE_UNSPECIFIED" -> null
+        }
+
+      - service_external_ips_config {
+          - enabled = false -> null
+        }
+
+      - workload_identity_config {
+          - workload_pool = "hazav-ai-infra-lab.svc.id.goog" -> null
+        }
+    }
+
+  # google_container_node_pool.gpu will be destroyed
+  - resource "google_container_node_pool" "gpu" {
+      - cluster                     = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab" -> null
+      - deletion_policy             = "DELETE" -> null
+      - id                          = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4" -> null
+      - ignore_node_count_changes   = false -> null
+      - initial_node_count          = 0 -> null
+      - instance_group_urls         = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-l4-41375855-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-l4-fe9a5a28-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroupManagers/gke-llmops-lab-l4-555d781b-grp",
+        ] -> null
+      - location                    = "asia-south1-a" -> null
+      - managed_instance_group_urls = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-l4-41375855-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-l4-fe9a5a28-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroups/gke-llmops-lab-l4-555d781b-grp",
+        ] -> null
+      - max_pods_per_node           = 110 -> null
+      - name                        = "l4" -> null
+      - node_count                  = 0 -> null
+      - node_locations              = [
+          - "asia-south1-a",
+          - "asia-south1-b",
+          - "asia-south1-c",
+        ] -> null
+      - project                     = "hazav-ai-infra-lab" -> null
+      - version                     = "1.36.4-gke.2377000" -> null
+        # (1 unchanged attribute hidden)
+
+      - autoscaling {
+          - location_policy      = "ANY" -> null
+          - max_node_count       = 0 -> null
+          - min_node_count       = 0 -> null
+          - total_max_node_count = 1 -> null
+          - total_min_node_count = 0 -> null
+        }
+
+      - management {
+          - auto_repair  = true -> null
+          - auto_upgrade = true -> null
+        }
+
+      - network_config {
+          - create_pod_range            = false -> null
+          - enable_private_nodes        = false -> null
+          - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+          - pod_range                   = "pods" -> null
+          - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - node_config {
+          - disk_size_gb                = 100 -> null
+          - disk_type                   = "pd-balanced" -> null
+          - effective_taints            = [] -> null
+          - enable_confidential_storage = false -> null
+          - flex_start                  = false -> null
+          - image_type                  = "COS_CONTAINERD" -> null
+          - labels                      = {
+              - "lab"        = "llmops"
+              - "lifecycle"  = "destroy-nightly"
+              - "managed-by" = "terraform"
+              - "pool"       = "l4"
+            } -> null
+          - local_ssd_count             = 0 -> null
+          - logging_variant             = "DEFAULT" -> null
+          - machine_type                = "g2-standard-4" -> null
+          - metadata                    = {
+              - "disable-legacy-endpoints" = "true"
+            } -> null
+          - oauth_scopes                = [
+              - "https://www.googleapis.com/auth/cloud-platform",
+            ] -> null
+          - preemptible                 = false -> null
+          - resource_labels             = {
+              - "goog-gke-accelerator-type"             = "nvidia-l4"
+              - "goog-gke-node-pool-provisioning-model" = "on-demand"
+            } -> null
+          - resource_manager_tags       = {} -> null
+          - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+          - spot                        = false -> null
+          - storage_pools               = [] -> null
+          - tags                        = [] -> null
+            # (6 unchanged attributes hidden)
+
+          - boot_disk {
+              - disk_type              = "pd-balanced" -> null
+              - provisioned_iops       = 0 -> null
+              - provisioned_throughput = 0 -> null
+              - size_gb                = 100 -> null
+            }
+
+          - guest_accelerator {
+              - count              = 1 -> null
+              - type               = "nvidia-l4" -> null
+                # (1 unchanged attribute hidden)
+
+              - gpu_driver_installation_config {
+                  - gpu_driver_version = "LATEST" -> null
+                }
+            }
+
+          - kubelet_config {
+              - allowed_unsafe_sysctls                      = [] -> null
+              - container_log_max_files                     = 0 -> null
+              - cpu_cfs_quota                               = false -> null
+              - eviction_max_pod_grace_period_seconds       = 0 -> null
+              - image_gc_high_threshold_percent             = 0 -> null
+              - image_gc_low_threshold_percent              = 0 -> null
+              - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+              - max_parallel_image_pulls                    = 3 -> null
+              - pod_pids_limit                              = 0 -> null
+              - shutdown_grace_period_critical_pods_seconds = 0 -> null
+              - shutdown_grace_period_seconds               = 0 -> null
+              - single_process_oom_kill                     = false -> null
+                # (5 unchanged attributes hidden)
+            }
+
+          - node_image_config {
+              - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+              - image_project = "gke-node-images" -> null
+            }
+
+          - shielded_instance_config {
+              - enable_integrity_monitoring = true -> null
+              - enable_secure_boot          = true -> null
+            }
+
+          - windows_node_config {
+                # (1 unchanged attribute hidden)
+            }
+
+          - workload_metadata_config {
+              - mode = "GKE_METADATA" -> null
+            }
+        }
+
+      - upgrade_settings {
+          - max_surge       = 1 -> null
+          - max_unavailable = 0 -> null
+          - strategy        = "SURGE" -> null
+        }
+    }
+
+  # google_container_node_pool.gpu_l4_spot will be destroyed
+  - resource "google_container_node_pool" "gpu_l4_spot" {
+      - cluster                     = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab" -> null
+      - deletion_policy             = "DELETE" -> null
+      - id                          = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4-spot" -> null
+      - ignore_node_count_changes   = false -> null
+      - initial_node_count          = 0 -> null
+      - instance_group_urls         = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-l4-spot-6b120070-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-l4-spot-81b4f4fc-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroupManagers/gke-llmops-lab-l4-spot-628fcca9-grp",
+        ] -> null
+      - location                    = "asia-south1-a" -> null
+      - managed_instance_group_urls = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-l4-spot-6b120070-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-l4-spot-81b4f4fc-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-c/instanceGroups/gke-llmops-lab-l4-spot-628fcca9-grp",
+        ] -> null
+      - max_pods_per_node           = 110 -> null
+      - name                        = "l4-spot" -> null
+      - node_count                  = 0 -> null
+      - node_locations              = [
+          - "asia-south1-a",
+          - "asia-south1-b",
+          - "asia-south1-c",
+        ] -> null
+      - project                     = "hazav-ai-infra-lab" -> null
+      - version                     = "1.36.4-gke.2377000" -> null
+        # (1 unchanged attribute hidden)
+
+      - autoscaling {
+          - location_policy      = "ANY" -> null
+          - max_node_count       = 0 -> null
+          - min_node_count       = 0 -> null
+          - total_max_node_count = 1 -> null
+          - total_min_node_count = 0 -> null
+        }
+
+      - management {
+          - auto_repair  = true -> null
+          - auto_upgrade = true -> null
+        }
+
+      - network_config {
+          - create_pod_range            = false -> null
+          - enable_private_nodes        = false -> null
+          - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+          - pod_range                   = "pods" -> null
+          - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - node_config {
+          - disk_size_gb                = 100 -> null
+          - disk_type                   = "pd-balanced" -> null
+          - effective_taints            = [] -> null
+          - enable_confidential_storage = false -> null
+          - flex_start                  = false -> null
+          - image_type                  = "COS_CONTAINERD" -> null
+          - labels                      = {
+              - "lab"        = "llmops"
+              - "lifecycle"  = "destroy-nightly"
+              - "managed-by" = "terraform"
+              - "pool"       = "l4-spot"
+            } -> null
+          - local_ssd_count             = 0 -> null
+          - logging_variant             = "DEFAULT" -> null
+          - machine_type                = "g2-standard-4" -> null
+          - metadata                    = {
+              - "disable-legacy-endpoints" = "true"
+            } -> null
+          - oauth_scopes                = [
+              - "https://www.googleapis.com/auth/cloud-platform",
+            ] -> null
+          - preemptible                 = false -> null
+          - resource_labels             = {
+              - "goog-gke-accelerator-type"             = "nvidia-l4"
+              - "goog-gke-node-pool-provisioning-model" = "spot"
+            } -> null
+          - resource_manager_tags       = {} -> null
+          - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+          - spot                        = true -> null
+          - storage_pools               = [] -> null
+          - tags                        = [] -> null
+            # (6 unchanged attributes hidden)
+
+          - boot_disk {
+              - disk_type              = "pd-balanced" -> null
+              - provisioned_iops       = 0 -> null
+              - provisioned_throughput = 0 -> null
+              - size_gb                = 100 -> null
+            }
+
+          - guest_accelerator {
+              - count              = 1 -> null
+              - type               = "nvidia-l4" -> null
+                # (1 unchanged attribute hidden)
+
+              - gpu_driver_installation_config {
+                  - gpu_driver_version = "LATEST" -> null
+                }
+            }
+
+          - kubelet_config {
+              - allowed_unsafe_sysctls                      = [] -> null
+              - container_log_max_files                     = 0 -> null
+              - cpu_cfs_quota                               = false -> null
+              - eviction_max_pod_grace_period_seconds       = 0 -> null
+              - image_gc_high_threshold_percent             = 0 -> null
+              - image_gc_low_threshold_percent              = 0 -> null
+              - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+              - max_parallel_image_pulls                    = 3 -> null
+              - pod_pids_limit                              = 0 -> null
+              - shutdown_grace_period_critical_pods_seconds = 0 -> null
+              - shutdown_grace_period_seconds               = 0 -> null
+              - single_process_oom_kill                     = false -> null
+                # (5 unchanged attributes hidden)
+            }
+
+          - node_image_config {
+              - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+              - image_project = "gke-node-images" -> null
+            }
+
+          - shielded_instance_config {
+              - enable_integrity_monitoring = true -> null
+              - enable_secure_boot          = true -> null
+            }
+
+          - windows_node_config {
+                # (1 unchanged attribute hidden)
+            }
+
+          - workload_metadata_config {
+              - mode = "GKE_METADATA" -> null
+            }
+        }
+
+      - upgrade_settings {
+          - max_surge       = 1 -> null
+          - max_unavailable = 0 -> null
+          - strategy        = "SURGE" -> null
+        }
+    }
+
+  # google_container_node_pool.gpu_t4 will be destroyed
+  - resource "google_container_node_pool" "gpu_t4" {
+      - cluster                     = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab" -> null
+      - deletion_policy             = "DELETE" -> null
+      - id                          = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/t4" -> null
+      - ignore_node_count_changes   = false -> null
+      - initial_node_count          = 0 -> null
+      - instance_group_urls         = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-t4-bc3876f7-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroupManagers/gke-llmops-lab-t4-997ec64b-grp",
+        ] -> null
+      - location                    = "asia-south1-a" -> null
+      - managed_instance_group_urls = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-t4-bc3876f7-grp",
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-b/instanceGroups/gke-llmops-lab-t4-997ec64b-grp",
+        ] -> null
+      - max_pods_per_node           = 110 -> null
+      - name                        = "t4" -> null
+      - node_count                  = 0 -> null
+      - node_locations              = [
+          - "asia-south1-a",
+          - "asia-south1-b",
+        ] -> null
+      - project                     = "hazav-ai-infra-lab" -> null
+      - version                     = "1.36.4-gke.2377000" -> null
+        # (1 unchanged attribute hidden)
+
+      - autoscaling {
+          - location_policy      = "ANY" -> null
+          - max_node_count       = 0 -> null
+          - min_node_count       = 0 -> null
+          - total_max_node_count = 1 -> null
+          - total_min_node_count = 0 -> null
+        }
+
+      - management {
+          - auto_repair  = true -> null
+          - auto_upgrade = true -> null
+        }
+
+      - network_config {
+          - create_pod_range            = false -> null
+          - enable_private_nodes        = false -> null
+          - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+          - pod_range                   = "pods" -> null
+          - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - node_config {
+          - disk_size_gb                = 100 -> null
+          - disk_type                   = "pd-balanced" -> null
+          - effective_taints            = [] -> null
+          - enable_confidential_storage = false -> null
+          - flex_start                  = false -> null
+          - image_type                  = "COS_CONTAINERD" -> null
+          - labels                      = {
+              - "lab"        = "llmops"
+              - "lifecycle"  = "destroy-nightly"
+              - "managed-by" = "terraform"
+              - "pool"       = "t4"
+            } -> null
+          - local_ssd_count             = 0 -> null
+          - logging_variant             = "DEFAULT" -> null
+          - machine_type                = "n1-standard-4" -> null
+          - metadata                    = {
+              - "disable-legacy-endpoints" = "true"
+            } -> null
+          - oauth_scopes                = [
+              - "https://www.googleapis.com/auth/cloud-platform",
+            ] -> null
+          - preemptible                 = false -> null
+          - resource_labels             = {
+              - "goog-gke-accelerator-type"             = "nvidia-tesla-t4"
+              - "goog-gke-node-pool-provisioning-model" = "on-demand"
+            } -> null
+          - resource_manager_tags       = {} -> null
+          - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+          - spot                        = false -> null
+          - storage_pools               = [] -> null
+          - tags                        = [] -> null
+            # (6 unchanged attributes hidden)
+
+          - boot_disk {
+              - disk_type              = "pd-balanced" -> null
+              - provisioned_iops       = 0 -> null
+              - provisioned_throughput = 0 -> null
+              - size_gb                = 100 -> null
+            }
+
+          - guest_accelerator {
+              - count              = 1 -> null
+              - type               = "nvidia-tesla-t4" -> null
+                # (1 unchanged attribute hidden)
+
+              - gpu_driver_installation_config {
+                  - gpu_driver_version = "LATEST" -> null
+                }
+            }
+
+          - kubelet_config {
+              - allowed_unsafe_sysctls                      = [] -> null
+              - container_log_max_files                     = 0 -> null
+              - cpu_cfs_quota                               = false -> null
+              - eviction_max_pod_grace_period_seconds       = 0 -> null
+              - image_gc_high_threshold_percent             = 0 -> null
+              - image_gc_low_threshold_percent              = 0 -> null
+              - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+              - max_parallel_image_pulls                    = 3 -> null
+              - pod_pids_limit                              = 0 -> null
+              - shutdown_grace_period_critical_pods_seconds = 0 -> null
+              - shutdown_grace_period_seconds               = 0 -> null
+              - single_process_oom_kill                     = false -> null
+                # (5 unchanged attributes hidden)
+            }
+
+          - node_image_config {
+              - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-nvda" -> null
+              - image_project = "gke-node-images" -> null
+            }
+
+          - shielded_instance_config {
+              - enable_integrity_monitoring = true -> null
+              - enable_secure_boot          = true -> null
+            }
+
+          - windows_node_config {
+                # (1 unchanged attribute hidden)
+            }
+
+          - workload_metadata_config {
+              - mode = "GKE_METADATA" -> null
+            }
+        }
+
+      - upgrade_settings {
+          - max_surge       = 1 -> null
+          - max_unavailable = 0 -> null
+          - strategy        = "SURGE" -> null
+        }
+    }
+
+  # google_container_node_pool.system will be destroyed
+  - resource "google_container_node_pool" "system" {
+      - cluster                     = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab" -> null
+      - deletion_policy             = "DELETE" -> null
+      - id                          = "projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/system" -> null
+      - ignore_node_count_changes   = false -> null
+      - initial_node_count          = 1 -> null
+      - instance_group_urls         = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroupManagers/gke-llmops-lab-system-1b7220fd-grp",
+        ] -> null
+      - location                    = "asia-south1-a" -> null
+      - managed_instance_group_urls = [
+          - "https://www.googleapis.com/compute/v1/projects/hazav-ai-infra-lab/zones/asia-south1-a/instanceGroups/gke-llmops-lab-system-1b7220fd-grp",
+        ] -> null
+      - max_pods_per_node           = 110 -> null
+      - name                        = "system" -> null
+      - node_count                  = 1 -> null
+      - node_locations              = [
+          - "asia-south1-a",
+        ] -> null
+      - project                     = "hazav-ai-infra-lab" -> null
+      - version                     = "1.36.4-gke.2377000" -> null
+        # (1 unchanged attribute hidden)
+
+      - management {
+          - auto_repair  = true -> null
+          - auto_upgrade = true -> null
+        }
+
+      - network_config {
+          - create_pod_range            = false -> null
+          - enable_private_nodes        = false -> null
+          - pod_ipv4_cidr_block         = "10.20.0.0/16" -> null
+          - pod_range                   = "pods" -> null
+          - subnetwork                  = "projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - node_config {
+          - disk_size_gb                = 30 -> null
+          - disk_type                   = "pd-standard" -> null
+          - effective_taints            = [] -> null
+          - enable_confidential_storage = false -> null
+          - flex_start                  = false -> null
+          - image_type                  = "COS_CONTAINERD" -> null
+          - labels                      = {
+              - "lab"        = "llmops"
+              - "lifecycle"  = "destroy-nightly"
+              - "managed-by" = "terraform"
+            } -> null
+          - local_ssd_count             = 0 -> null
+          - logging_variant             = "DEFAULT" -> null
+          - machine_type                = "e2-medium" -> null
+          - metadata                    = {
+              - "disable-legacy-endpoints" = "true"
+            } -> null
+          - oauth_scopes                = [
+              - "https://www.googleapis.com/auth/cloud-platform",
+            ] -> null
+          - preemptible                 = false -> null
+          - resource_labels             = {
+              - "goog-gke-node-pool-provisioning-model" = "spot"
+            } -> null
+          - resource_manager_tags       = {} -> null
+          - service_account             = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+          - spot                        = true -> null
+          - storage_pools               = [] -> null
+          - tags                        = [] -> null
+            # (6 unchanged attributes hidden)
+
+          - boot_disk {
+              - disk_type              = "pd-standard" -> null
+              - provisioned_iops       = 0 -> null
+              - provisioned_throughput = 0 -> null
+              - size_gb                = 30 -> null
+            }
+
+          - kubelet_config {
+              - allowed_unsafe_sysctls                      = [] -> null
+              - container_log_max_files                     = 0 -> null
+              - cpu_cfs_quota                               = false -> null
+              - eviction_max_pod_grace_period_seconds       = 0 -> null
+              - image_gc_high_threshold_percent             = 0 -> null
+              - image_gc_low_threshold_percent              = 0 -> null
+              - insecure_kubelet_readonly_port_enabled      = "FALSE" -> null
+              - max_parallel_image_pulls                    = 2 -> null
+              - pod_pids_limit                              = 0 -> null
+              - shutdown_grace_period_critical_pods_seconds = 0 -> null
+              - shutdown_grace_period_seconds               = 0 -> null
+              - single_process_oom_kill                     = false -> null
+                # (5 unchanged attributes hidden)
+            }
+
+          - node_image_config {
+              - image         = "gke-1364-gke2377000-cos-129-19506-505-8-c-pre" -> null
+              - image_project = "gke-node-images" -> null
+            }
+
+          - shielded_instance_config {
+              - enable_integrity_monitoring = true -> null
+              - enable_secure_boot          = true -> null
+            }
+
+          - windows_node_config {
+                # (1 unchanged attribute hidden)
+            }
+
+          - workload_metadata_config {
+              - mode = "GKE_METADATA" -> null
+            }
+        }
+
+      - upgrade_settings {
+          - max_surge       = 1 -> null
+          - max_unavailable = 0 -> null
+          - strategy        = "SURGE" -> null
+        }
+    }
+
+  # google_project_iam_member.nodes will be destroyed
+  - resource "google_project_iam_member" "nodes" {
+      - etag    = "BwZh0bbhIYQ=" -> null
+      - id      = "hazav-ai-infra-lab/roles/container.defaultNodeServiceAccount/serviceAccount:llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - member  = "serviceAccount:llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - project = "hazav-ai-infra-lab" -> null
+      - role    = "roles/container.defaultNodeServiceAccount" -> null
+    }
+
+  # google_service_account.nodes will be destroyed
+  - resource "google_service_account" "nodes" {
+      - account_id      = "llmops-lab-nodes" -> null
+      - deletion_policy = "DELETE" -> null
+      - disabled        = false -> null
+      - display_name    = "GKE nodes, llmops lab (minimal)" -> null
+      - email           = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - id              = "projects/hazav-ai-infra-lab/serviceAccounts/llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - member          = "serviceAccount:llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - name            = "projects/hazav-ai-infra-lab/serviceAccounts/llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+      - project         = "hazav-ai-infra-lab" -> null
+      - unique_id       = "112481269796913475657" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 0 to add, 0 to change, 9 to destroy.
+
+Changes to Outputs:
+  - get_credentials      = "gcloud container clusters get-credentials llmops-lab --zone asia-south1-a --project hazav-ai-infra-lab" -> null
+  - node_service_account = "llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com" -> null
+google_project_iam_member.nodes: Destroying... [id=hazav-ai-infra-lab/roles/container.defaultNodeServiceAccount/serviceAccount:llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com]
+google_container_node_pool.gpu_l4_spot: Destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4-spot]
+google_container_node_pool.system: Destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/system]
+google_container_node_pool.gpu: Destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/l4]
+google_container_node_pool.gpu_t4: Destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab/nodePools/t4]
+google_project_iam_member.nodes: Still destroying... [id=hazav-ai-infra-lab/roles/container.defa...v-ai-infra-lab.iam.gserviceaccount.com, 00m10s elapsed]
+google_container_node_pool.gpu_l4_spot: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a.../clusters/llmops-lab/nodePools/l4-spot, 00m10s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 00m10s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 00m10s elapsed]
+google_container_node_pool.gpu_t4: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/t4, 00m10s elapsed]
+google_project_iam_member.nodes: Destruction complete after 10s
+google_container_node_pool.gpu_t4: Destruction complete after 17s
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 00m20s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 00m20s elapsed]
+google_container_node_pool.gpu_l4_spot: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a.../clusters/llmops-lab/nodePools/l4-spot, 00m20s elapsed]
+google_container_node_pool.gpu_l4_spot: Destruction complete after 26s
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 00m30s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 00m30s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 00m40s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 00m40s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 00m50s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 00m50s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m00s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 01m00s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 01m10s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m10s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m20s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 01m20s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m30s elapsed]
+google_container_node_pool.gpu: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...th1-a/clusters/llmops-lab/nodePools/l4, 01m30s elapsed]
+google_container_node_pool.gpu: Destruction complete after 1m40s
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m40s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 01m50s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m00s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m10s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m20s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m30s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m40s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 02m50s elapsed]
+google_container_node_pool.system: Still destroying... [id=projects/hazav-ai-infra-lab/locations/a...a/clusters/llmops-lab/nodePools/system, 03m00s elapsed]
+google_container_node_pool.system: Destruction complete after 3m5s
+google_service_account.nodes: Destroying... [id=projects/hazav-ai-infra-lab/serviceAccounts/llmops-lab-nodes@hazav-ai-infra-lab.iam.gserviceaccount.com]
+google_container_cluster.lab: Destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab]
+google_service_account.nodes: Destruction complete after 1s
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 00m10s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 00m20s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 00m30s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 00m40s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 00m50s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m00s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m10s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m20s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m30s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m40s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 01m50s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m00s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m10s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m20s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m30s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m40s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 02m50s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m00s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m10s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m20s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m30s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m40s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 03m50s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m00s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m10s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m20s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m30s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m40s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 04m50s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 05m00s elapsed]
+google_container_cluster.lab: Still destroying... [id=projects/hazav-ai-infra-lab/locations/asia-south1-a/clusters/llmops-lab, 05m10s elapsed]
+google_container_cluster.lab: Destruction complete after 5m18s
+google_compute_subnetwork.nodes: Destroying... [id=projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes]
+google_compute_subnetwork.nodes: Still destroying... [id=projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes, 00m10s elapsed]
+google_compute_subnetwork.nodes: Still destroying... [id=projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes, 00m20s elapsed]
+google_compute_subnetwork.nodes: Still destroying... [id=projects/hazav-ai-infra-lab/regions/asia-south1/subnetworks/llmops-lab-nodes, 00m30s elapsed]
+google_compute_subnetwork.nodes: Destruction complete after 40s
+google_compute_network.vpc: Destroying... [id=projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc]
+google_compute_network.vpc: Still destroying... [id=projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc, 00m10s elapsed]
+google_compute_network.vpc: Still destroying... [id=projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc, 00m20s elapsed]
+google_compute_network.vpc: Still destroying... [id=projects/hazav-ai-infra-lab/global/networks/llmops-lab-vpc, 00m30s elapsed]
+google_compute_network.vpc: Destruction complete after 33s
+
+Destroy complete! Resources: 9 destroyed.
